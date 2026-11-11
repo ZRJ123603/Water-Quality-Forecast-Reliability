@@ -1,0 +1,104 @@
+{
+  "version": "ems_v2_stage1f0_tcn_is_tcn_protocol_v1.0_2026-10-20",
+  "created_at": "2026-10-20T01:54:55.309447+08:00",
+  "status": "FROZEN_BEFORE_TCN_TRAINING",
+  "primary_pair": "PlainTCN64_vs_IS-TCN64",
+  "capacity_control": "PlainTCN69_supplementary",
+  "data": {
+    "train_rows": 600000,
+    "validation_tuning_rows": 120000,
+    "full_validation_rows": 3251500,
+    "history_steps": 12,
+    "base_features": 22,
+    "state_features": 87,
+    "tasks": 15,
+    "2024_read": false,
+    "2025_read": false
+  },
+  "plain_tcn": {
+    "input_dim": 22,
+    "channels": 64,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "convs_per_block": 1,
+    "causal": true,
+    "residual": true,
+    "activation": "GELU",
+    "normalization": "LayerNorm",
+    "dropout": 0.1,
+    "readout": "last causal time step",
+    "parameters": 31823
+  },
+  "is_tcn": {
+    "base_input_dim": 22,
+    "state_input_dim": 87,
+    "state_encoder_semantics": "exactly inherited from frozen Stage1E IS-LSTM",
+    "state_encoder": "shared Linear(9,4)+GELU; flatten36+global6=42; Linear(42,16)+GELU",
+    "tcn_input_dim": 38,
+    "channels": 64,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "convs_per_block": 1,
+    "causal": true,
+    "residual": true,
+    "activation": "GELU",
+    "normalization": "LayerNorm",
+    "dropout": 0.1,
+    "readout": "last causal time step",
+    "parameters": 36647,
+    "parameter_increase_vs_plain_pct": 15.158847374540427
+  },
+  "capacity_control_detail": {
+    "model": "PlainTCN69",
+    "input_dim": 22,
+    "channels": 69,
+    "parameters": 36378,
+    "difference_vs_is_tcn_pct": -0.7340300706742707,
+    "role": "supplementary_only",
+    "frozen_before_results": true
+  },
+  "effective_receptive_field_steps": 15,
+  "training": {
+    "seeds": [
+      2026,
+      2027,
+      2028
+    ],
+    "batch_size": 512,
+    "max_epochs": 12,
+    "patience": 3,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip_max_norm": 5.0,
+    "improvement_epsilon": 1e-06,
+    "loss": "global_masked_mse",
+    "hyperparameter_search": false,
+    "architecture_search": false
+  },
+  "evaluation": {
+    "primary_metric": "macro_NRMSE_train_std",
+    "ensemble": "3-seed arithmetic mean prediction",
+    "primary_comparison": "IS-TCN64 vs PlainTCN64",
+    "supplementary_comparison": "IS-TCN64 vs PlainTCN69"
+  },
+  "storage_efficient_policy": {
+    "reuse_existing_train_tune_full_tensors": true,
+    "duplicate_full_S87": false,
+    "save_all_per_seed_full_predictions": false,
+    "full_replay": "stream/chunk; keep metrics and station-task SSE/count sufficient statistics"
+  },
+  "upstream_hashes": {
+    "stage1e0_protocol": "481079c36bdb3830e96d4e3710b4cd121ce483e85f1eb43eda1567fd4736dc1e",
+    "stage1e3_manifest": "04d3ae7a6fd4f9339c9b6321c0ec7af5e4cfbd09ee6b189d8dafb971927e32b3"
+  },
+  "hard_validation_pass": true
+}

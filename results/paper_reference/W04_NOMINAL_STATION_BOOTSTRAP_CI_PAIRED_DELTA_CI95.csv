@@ -1,0 +1,4 @@
+contrast,candidate,reference,delta_macro_nrmse,ci95_low,ci95_high,interpretation,bootstrap_replicates,seed
+IS-LSTM minus PlainLSTM64,IS-LSTM,PlainLSTM64,-0.003406285203362946,-0.00398088124492491,-0.002852764518786596,Negative delta favors candidate,5000,2026
+IS-LSTM minus PlainLSTM-H71,IS-LSTM,PlainLSTM-H71,-0.00316230720003613,-0.003673679839502256,-0.002657820698362834,Negative delta favors candidate,5000,2026
+PlainLSTM-H71 minus PlainLSTM64,PlainLSTM-H71,PlainLSTM64,-0.0002439780033268169,-0.0007027681155939575,0.0002118842115932786,Negative delta favors candidate,5000,2026

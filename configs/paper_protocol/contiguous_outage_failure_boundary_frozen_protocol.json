@@ -1,0 +1,180 @@
+{
+  "program": "25A_freeze_contiguous_outage_failure_boundary_protocol.py",
+  "version": "program25A_v1.0_2026-08-13",
+  "frozen_at": "2026-08-13T17:59:53",
+  "scientific_role": "POST_HOC_CONTROLLED_OUTAGE_ROBUSTNESS_ANALYSIS",
+  "first_access_test_claim": false,
+  "upstream_2024_already_seen": true,
+  "motivation_boundary": {
+    "program24_informed_analysis_question": true,
+    "program24_used_to_choose_duration_by_performance": false,
+    "statement": "Program24 established that predictive advantage depends on empirical information state and motivated a controlled outage stress test. The Program25 duration grid, thresholds, metrics, and boundary rules are frozen before any new Program25 stress prediction is generated."
+  },
+  "models": {
+    "primary": [
+      "CIS-GRU-D",
+      "GRU-D"
+    ],
+    "model_training": false,
+    "model_refit": false,
+    "model_tuning": false,
+    "model_change_allowed": false,
+    "checkpoint_change_allowed": false,
+    "scaler_change_allowed": false
+  },
+  "evaluation_scope": {
+    "rows": 2730449,
+    "stations": 1724,
+    "cohort": "exact Program12 / Program21G / Program23D 2024 common cohort",
+    "station_subset_selection_after_results": false,
+    "task_subset_selection_after_results": false
+  },
+  "outage_definition": {
+    "type": "synchronous total contiguous monitoring blackout",
+    "affected_indicators": [
+      "water_temperature",
+      "ph",
+      "dissolved_oxygen",
+      "conductivity",
+      "turbidity",
+      "permanganate_index",
+      "ammonia_nitrogen",
+      "total_phosphorus",
+      "total_nitrogen"
+    ],
+    "affected_indicator_count": 9,
+    "anchor": "input_end",
+    "interval_definition": "For duration d>0, all observations/updates whose causal decision-time lies in (input_end-d, input_end] are suppressed for all 9 core indicators. d=0 is the unperturbed frozen reference condition.",
+    "future_information_allowed": false,
+    "future_interpolation_allowed": false,
+    "future_revision_allowed": false,
+    "causal_state_reconstruction": "After suppressing the affected observations, reconstruct the complete causal monitoring state using the SAME frozen semantics as Programs09/21/23. Do not hand-edit only the final derived features. GRU-D X/M/Delta/X_last0 and CIS information-state features must be mutually consistent with the perturbed event history.",
+    "x_m_delta_contract": {
+      "M": "M=0 for suppressed observations; otherwise unchanged",
+      "X": "observed standardized value only where perturbed M=1; missing positions remain zero-standardized exactly as GRU-D",
+      "Delta": "recomputed continuously from the most recent remaining valid observation; never reset at the input-window boundary",
+      "X_last0": "most recent remaining valid observation strictly before input_start, with the same frozen TRAIN-mean fallback"
+    },
+    "cis_state_contract": {
+      "recompute_not_patch": true,
+      "state_channels": [
+        "model_missing_mask_24h",
+        "stale_mask_24h",
+        "update_flag",
+        "new_observation_flag",
+        "revision_update_flag",
+        "observation_age_hours",
+        "information_delay_hours",
+        "time_since_last_valid_hours",
+        "consecutive_missing_steps"
+      ],
+      "global_channels": [
+        "core_valid_indicator_count",
+        "core_updated_indicator_count",
+        "hour_sin",
+        "hour_cos",
+        "doy_sin",
+        "doy_cos"
+      ]
+    }
+  },
+  "duration_grid": {
+    "hours": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      72
+    ],
+    "grid_hours": 4,
+    "performance_driven_duration_selection": false,
+    "interpolation_between_grid_points": false,
+    "reason": "Predeclared 4-hour lattice covering short, intermediate and severe outages through 72 h. Boundary results are interval-censored between adjacent tested durations; no decimal crossover is created by interpolation."
+  },
+  "metrics": {
+    "task_metric": "RMSE on frozen TRAIN-standardized target scale",
+    "macro_metric": "arithmetic mean of 15 task NRMSE values",
+    "models_compared_on_identical_rows": true,
+    "relative_model_contrast": {
+      "definition": "CIS-GRU-D macro NRMSE - GRU-D macro NRMSE",
+      "negative_favors": "CIS-GRU-D"
+    },
+    "within_model_degradation": {
+      "definition": "(macro_NRMSE_at_d - macro_NRMSE_at_0) / macro_NRMSE_at_0",
+      "primary_threshold": 0.1,
+      "sensitivity_thresholds": [
+        0.05,
+        0.2
+      ]
+    }
+  },
+  "primary_endpoints": {
+    "endpoint_1_relative_advantage_curve": "CIS-GRU-D minus GRU-D macro NRMSE versus outage duration",
+    "endpoint_2_degradation_curve": "within-model relative macro degradation versus outage duration",
+    "endpoint_3_failure_boundary_10pct": {
+      "definition": "For each model, the first tested outage duration at which relative macro degradation from its d=0 baseline is >=10%.",
+      "boundary_reporting": "If the threshold first occurs at d_k after being below at d_(k-1), report the failure boundary as interval (d_(k-1), d_k] hours. Do NOT interpolate a decimal h*.",
+      "if_never_crossed": "Report '>72 h within the tested stress range'.",
+      "if_already_crossed_at_4h": "Report '(0,4] h'."
+    },
+    "endpoint_4_relative_support_boundary": {
+      "definition": "Track the station-cluster-bootstrap 95% CI of CIS-GRU-D minus GRU-D at each duration. Report the tested durations over which the CI is entirely below zero. Do not invent a crossover when no sign change is observed."
+    }
+  },
+  "secondary_endpoints": {
+    "threshold_sensitivity": [
+      "5% degradation boundary",
+      "20% degradation boundary"
+    ],
+    "task_level_outage_curves": "15 target×horizon task NRMSE curves for both models",
+    "target_macro_curves": "5 target-wise macro curves averaging the 3 horizons",
+    "horizon_macro_curves": "4h, 12h, 24h horizon-wise macro curves averaging 5 targets"
+  },
+  "inference": {
+    "cluster_unit": "station_id",
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 2026,
+    "confidence_interval": "percentile 95%",
+    "paired_resampling": "Within each bootstrap draw, resample the same stations for all models and all outage durations so model and duration contrasts remain paired.",
+    "multiple_testing": {
+      "task_level_model_contrasts": "BH-FDR across 15 tasks within each duration",
+      "duration_level_macro_curve": "treated as a predeclared robustness trajectory; report all durations and CIs, no selective omission"
+    }
+  },
+  "support_and_integrity": {
+    "minimum_stations_per_duration": 1724,
+    "minimum_rows_per_duration": 2730449,
+    "prediction_rows_must_match_exactly": true,
+    "sample_ids_must_match_exactly": true,
+    "no_duration_specific_sample_dropping": true,
+    "no_unfavorable_duration_hiding": true,
+    "all_9_durations_must_be_reported": true
+  },
+  "reporting": {
+    "primary_figure": "Outage-duration robustness curve: CIS-GRU-D and GRU-D macro NRMSE with station-cluster 95% CI; lower panel or overlay for CIS-GRU-D minus GRU-D.",
+    "failure_boundary_table": "10% primary and 5%/20% sensitivity boundaries for both models, reported as tested-duration intervals rather than interpolated decimal crossover points.",
+    "must_report": [
+      "all outage durations",
+      "all 15 task results",
+      "station support",
+      "sample support",
+      "95% CI",
+      "any unfavorable CIS duration/task"
+    ]
+  },
+  "interpretation_boundary": {
+    "allowed": "controlled input-information robustness under a synthetic monitoring blackout",
+    "not_allowed": [
+      "claiming the outage causes water-quality change",
+      "claiming this is a new independent TEST set",
+      "claiming the synthetic blackout exactly reproduces every real-world sensor/network failure mechanism"
+    ],
+    "2024_status": "post-hoc controlled robustness/mechanism analysis"
+  },
+  "program25_result_used_to_modify_CIS_GRUD": false,
+  "next_stage": "Program25B reconstruct and evaluate the frozen 0/4/8/12/16/24/32/48/72 h contiguous-outage conditions without changing any duration, threshold, model, metric, or boundary rule."
+}

@@ -1,0 +1,2 @@
+﻿comparison,bootstrap_unit,formal_station_count,bootstrap_repetitions,bootstrap_seed,point_estimate_source,ci_method,ci_lower_probability,ci_upper_probability,bootstrap_mean_difference,bootstrap_median_difference,ci_lower,ci_upper,fraction_difference_lt_0,fraction_difference_gt_0,point_estimate_cis_minus_grud_macro_nrmse
+CIS-GRU-D minus GRU-D,monitoring_location_id,12,10000,20261022,3-seed ensemble predictions,percentile,0.025,0.975,0.00164112285249631,0.0013702521308416316,-0.010926755678984379,0.015587525747955047,0.4179,0.5821,0.00101068934413312

@@ -1,0 +1,9 @@
+duckdb
+joblib
+matplotlib
+numpy
+openpyxl
+pandas
+pyarrow
+scikit-learn
+torch

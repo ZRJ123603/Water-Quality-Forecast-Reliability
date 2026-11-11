@@ -1,0 +1,27 @@
+{
+  "program": "17_run_robustness_tests.py",
+  "version": "program17_v1.1_2026-08-11",
+  "frozen_at": "2026-08-11T01:25:59",
+  "robustness_plan_sha256": "0d69939cc159dbc52e7f5690143ff74aa8fca6fe4356071cd48fa58ad6a3d97a",
+  "post_test_diagnostic": true,
+  "test_blind_claim": false,
+  "upstream_hashes": {
+    "main_frozen_config": "ede4d0c8a4f85d55938400e287015bcd1f370d8660f7666f826ddf91348be3d0",
+    "scaler": "5ec3503cd0a1f6c2248fceac0097c86003cec03ec4c55ded221acc05cb956166",
+    "test_index": "d1b9eb970f3c27b380819be606306a36ab6e36aaa03667e9abadf7684a2094f4",
+    "program12_predictions": "1950ba6009b8dd545b1afb5d37730f9f51e89abc94142049eca861afe00c853f",
+    "unseen_plan": "018f5d314ce6904f27542068d35a58f71918bb06b16e31ade5c4d58f89690d37",
+    "lobo_plan": "ffa2f3c53631bcc5601390a892df9de96e3dd6c009902ad1473f248f09522a19",
+    "source_overlap": "3455ecba5a8a7b498f6f1e94ddbc74c2c87005d7c8bce5e2647bcdd95a267bf3",
+    "program16_validation": "0e3d2c87bfe14a842fd9e69ff761b46d0657b484fdc5b13ad5eeea0cc0f2171f",
+    "program15A_validation": "003177a4aea225479afde57370e71c3824222a6558281fb124f8a239894584c8"
+  },
+  "scientific_guards": [
+    "no model training or refit in Program17 core stress",
+    "no scaler refit",
+    "stress changes input only; labels remain frozen",
+    "all predeclared missingness/delay scenarios reported",
+    "spatial subgroup results are not called true unseen/leave-one-basin with current Program11 weights",
+    "external candidates remain audit-only until source independence and model-ready causal semantics are confirmed"
+  ]
+}

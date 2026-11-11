@@ -1,0 +1,497 @@
+{
+  "program": "02A_freeze_cross_arch_observation_shift_protocol.py",
+  "version": "ems_v2_stage2_0_cross_arch_observation_shift_protocol_v1.0_2026-10-20",
+  "status": "FROZEN_BEFORE_NEW_STAGE2_CROSS_ARCH_INFERENCE",
+  "frozen_at": "2026-10-20T09:17:49+08:00",
+  "scientific_role": "PRE_INFERENCE_CROSS_ARCHITECTURE_OBSERVATION_PROCESS_RELIABILITY_PROTOCOL",
+  "paper_positioning": {
+    "journal_target": "Environmental Modelling & Software",
+    "primary_question": "Does nominal model selection remain stable under observation-process shift, and does explicit information-state representation improve reliability consistently across architectures?",
+    "water_quality_role": "large-scale environmental forecasting case study",
+    "not_a_new_network_benchmark": true
+  },
+  "data_claim_boundary": {
+    "train_year": 2022,
+    "validation_year": 2023,
+    "stress_year": 2024,
+    "2024_historically_seen": true,
+    "2024_role": "retrospective post-hoc temporal/scenario reliability evidence; not fresh prospective confirmation",
+    "prospective_confirmation_available": false
+  },
+  "model_families": [
+    {
+      "family": "GRU-D",
+      "base_model": "GRU-D",
+      "information_state_model": "CIS-GRU-D",
+      "capacity_control": null
+    },
+    {
+      "family": "LSTM",
+      "base_model": "PlainLSTM64",
+      "information_state_model": "IS-LSTM",
+      "capacity_control": "PlainLSTM-H71"
+    },
+    {
+      "family": "TCN",
+      "base_model": "PlainTCN64",
+      "information_state_model": "IS-TCN64",
+      "capacity_control": "PlainTCN69"
+    }
+  ],
+  "primary_models": [
+    "GRU-D",
+    "CIS-GRU-D",
+    "PlainLSTM64",
+    "IS-LSTM",
+    "PlainTCN64",
+    "IS-TCN64"
+  ],
+  "supplementary_capacity_controls": [
+    "PlainLSTM-H71",
+    "PlainTCN69"
+  ],
+  "fairness_contract": {
+    "history_steps": 12,
+    "grid_hours": 4,
+    "targets": [
+      "dissolved_oxygen",
+      "ammonia_nitrogen",
+      "total_phosphorus",
+      "permanganate_index",
+      "total_nitrogen"
+    ],
+    "horizons_hours": [
+      4,
+      12,
+      24
+    ],
+    "tasks": 15,
+    "same_samples_within_scenario": true,
+    "same_labels_within_scenario": true,
+    "same_train_only_scaling": true,
+    "no_retraining": true,
+    "no_refit": true,
+    "no_hyperparameter_search": true,
+    "no_architecture_search": true,
+    "no_checkpoint_selection_from_stage2": true,
+    "no_task_dropping": true,
+    "no_scenario_dropping": true,
+    "no_metric_switching": true
+  },
+  "reconstruction_contract": {
+    "principle": "Perturb causal observation/update history first, then reconstruct every model representation using frozen preprocessing semantics; do not patch only final derived features.",
+    "GRU-D": [
+      "X",
+      "M",
+      "Delta",
+      "X_last0"
+    ],
+    "CIS-GRU-D": [
+      "X",
+      "M",
+      "Delta",
+      "X_last0",
+      "information_state_channels"
+    ],
+    "PlainLSTM64_and_PlainTCN64": "22 features = 9 model_value_24h + 9 model_missing_mask_24h + calendar4",
+    "IS-LSTM_and_IS-TCN64": "same 22 base features + exact frozen 87-dimensional information-state representation",
+    "future_information_allowed": false,
+    "future_interpolation_allowed": false,
+    "future_revision_allowed": false,
+    "unaffected_channels_unchanged_in_partial_outage": true
+  },
+  "natural_information_state": {
+    "source": "configs/run_records/information_state_reliability/information_state_reliability_frozen_protocol.json",
+    "support_gate": {
+      "minimum_distinct_stations_per_cell": 50,
+      "minimum_total_samples_per_cell": 5000,
+      "minimum_valid_rows_per_task_per_cell": 500,
+      "insufficient_cells": "reported as not estimable and excluded from inferential claims; never merged post hoc based on result direction"
+    },
+    "primary_surface": "worst observation age x missing indicator count",
+    "secondary_strata": [
+      "information delay",
+      "stale indicator count",
+      "maximum contiguous missing hours",
+      "updated indicator count"
+    ],
+    "same_bins_as_program24": true,
+    "no_posthoc_bin_merging": true
+  },
+  "all_channel_outage": {
+    "source": "data/cohort_definitions/china_guard/contiguous_outage_failure_boundary_frozen_protocol.json",
+    "amendment": "data/cohort_definitions/china_guard/guard_evaluable_cohort/program25A_R_protocol_amendment.json",
+    "cohort": "data/cohort_definitions/china_guard/guard_evaluable_cohort/program25_exact72h_guard_evaluable_cohort.parquet",
+    "rows": 2723227,
+    "stations": 1723,
+    "affected_channels": [
+      "water_temperature",
+      "ph",
+      "dissolved_oxygen",
+      "conductivity",
+      "turbidity",
+      "permanganate_index",
+      "ammonia_nitrogen",
+      "total_phosphorus",
+      "total_nitrogen"
+    ],
+    "durations_hours": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      72
+    ],
+    "degradation_thresholds": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "primary_failure_boundary_threshold": 0.1,
+    "no_decimal_interpolation": true
+  },
+  "partial_channel_outage": {
+    "source": "configs/run_records/program29B/program29B_frozen_partial_channel_outage_protocol.json",
+    "rows": 2723227,
+    "stations": 1723,
+    "durations_hours": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      72
+    ],
+    "scenarios": [
+      {
+        "scenario_id": "S01",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: water_temperature",
+        "affected_channels": [
+          "water_temperature"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S02",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: ph",
+        "affected_channels": [
+          "ph"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S03",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: dissolved_oxygen",
+        "affected_channels": [
+          "dissolved_oxygen"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S04",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: conductivity",
+        "affected_channels": [
+          "conductivity"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S05",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: turbidity",
+        "affected_channels": [
+          "turbidity"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S06",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: permanganate_index",
+        "affected_channels": [
+          "permanganate_index"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S07",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: ammonia_nitrogen",
+        "affected_channels": [
+          "ammonia_nitrogen"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S08",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: total_phosphorus",
+        "affected_channels": [
+          "total_phosphorus"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S09",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: total_nitrogen",
+        "affected_channels": [
+          "total_nitrogen"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "G01",
+        "scenario_family": "MEASUREMENT_FAMILY",
+        "scenario_label": "Physicochemical-channel group outage",
+        "affected_channels": [
+          "water_temperature",
+          "ph",
+          "dissolved_oxygen",
+          "conductivity",
+          "turbidity"
+        ],
+        "n_affected_channels": 5
+      },
+      {
+        "scenario_id": "G02",
+        "scenario_family": "MEASUREMENT_FAMILY",
+        "scenario_label": "Chemistry/analyzer-channel group outage",
+        "affected_channels": [
+          "permanganate_index",
+          "ammonia_nitrogen",
+          "total_phosphorus",
+          "total_nitrogen"
+        ],
+        "n_affected_channels": 4
+      },
+      {
+        "scenario_id": "G03",
+        "scenario_family": "NUTRIENT_SUBGROUP",
+        "scenario_label": "Nutrient-channel group outage",
+        "affected_channels": [
+          "ammonia_nitrogen",
+          "total_phosphorus",
+          "total_nitrogen"
+        ],
+        "n_affected_channels": 3
+      }
+    ],
+    "primary_inferential_endpoints_hours": [
+      24,
+      72
+    ],
+    "ranking_reversal_endpoint_prespecified": true
+  },
+  "recovery": {
+    "source": "configs/run_records/program30B/program30B_frozen_recovery_protocol.json",
+    "rows": 2723227,
+    "stations": 1723,
+    "scenarios": [
+      {
+        "scenario_id": "S01",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: water_temperature",
+        "affected_channels": [
+          "water_temperature"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S02",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: ph",
+        "affected_channels": [
+          "ph"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S03",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: dissolved_oxygen",
+        "affected_channels": [
+          "dissolved_oxygen"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S04",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: conductivity",
+        "affected_channels": [
+          "conductivity"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S05",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: turbidity",
+        "affected_channels": [
+          "turbidity"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S06",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: permanganate_index",
+        "affected_channels": [
+          "permanganate_index"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S07",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: ammonia_nitrogen",
+        "affected_channels": [
+          "ammonia_nitrogen"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S08",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: total_phosphorus",
+        "affected_channels": [
+          "total_phosphorus"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "S09",
+        "scenario_family": "SINGLE_CHANNEL",
+        "scenario_label": "Single-channel outage: total_nitrogen",
+        "affected_channels": [
+          "total_nitrogen"
+        ],
+        "n_affected_channels": 1
+      },
+      {
+        "scenario_id": "G01",
+        "scenario_family": "MEASUREMENT_FAMILY",
+        "scenario_label": "Physicochemical-channel group outage",
+        "affected_channels": [
+          "water_temperature",
+          "ph",
+          "dissolved_oxygen",
+          "conductivity",
+          "turbidity"
+        ],
+        "n_affected_channels": 5
+      },
+      {
+        "scenario_id": "G02",
+        "scenario_family": "MEASUREMENT_FAMILY",
+        "scenario_label": "Chemistry/analyzer-channel group outage",
+        "affected_channels": [
+          "permanganate_index",
+          "ammonia_nitrogen",
+          "total_phosphorus",
+          "total_nitrogen"
+        ],
+        "n_affected_channels": 4
+      },
+      {
+        "scenario_id": "G03",
+        "scenario_family": "NUTRIENT_SUBGROUP",
+        "scenario_label": "Nutrient-channel group outage",
+        "affected_channels": [
+          "ammonia_nitrogen",
+          "total_phosphorus",
+          "total_nitrogen"
+        ],
+        "n_affected_channels": 3
+      }
+    ],
+    "preceding_outage_hours": 24,
+    "recovery_elapsed_hours": [
+      0,
+      4,
+      8,
+      12,
+      24,
+      48
+    ],
+    "primary_recovery_endpoints_hours": [
+      4,
+      24
+    ],
+    "no_decimal_interpolation": true
+  },
+  "metrics": {
+    "task_metric": "RMSE on frozen TRAIN-standardized target scale",
+    "paper_name": "NRMSE_train_std",
+    "macro_metric": "arithmetic mean across 15 tasks",
+    "family_contrast": "information-state model minus matched base-model macro NRMSE",
+    "negative_contrast_favors": "information-state model",
+    "within_model_degradation": "(stress-reference)/reference",
+    "ranking_reversal": "sign(D_f,s) differs from sign(D_f,reference)",
+    "ranking_reversal_rate": "mean over predefined stress states",
+    "RRR_interpretation": "ranking stability descriptor, not real-world fault probability"
+  },
+  "inference": {
+    "cluster_unit": "station_id",
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 2026,
+    "confidence_interval": "percentile 95%",
+    "paired_resampling": true,
+    "fdr_alpha": 0.05,
+    "partial_channel_fdr": "BH-FDR separately within 12 scenarios at 24h and 72h for each architecture family",
+    "recovery_fdr": "BH-FDR separately within 12 scenarios at recovery 4h and 24h for each architecture family",
+    "unfavorable_results_retained": true,
+    "null_results_retained": true,
+    "nonmonotonic_results_retained": true
+  },
+  "stage3_selector_frozen_now": {
+    "candidate_set": [
+      "GRU-D",
+      "CIS-GRU-D",
+      "PlainLSTM64",
+      "IS-LSTM",
+      "PlainTCN64",
+      "IS-TCN64"
+    ],
+    "nominal_selector": "minimum macro NRMSE on unperturbed d=0 guard cohort",
+    "stress_balanced_score": "S_m=(E_d0 + mean(E_allchannel,d>0) + mean(E_partial,scenario,d>0))/3",
+    "weights": {
+      "d0": 0.3333333333333333,
+      "all_channel": 0.3333333333333333,
+      "partial_channel": 0.3333333333333333
+    },
+    "weights_are_not_event_probabilities": true,
+    "recovery_excluded_from_primary_score": true,
+    "recovery_role": "separate descriptive reliability property",
+    "worst_case_selector_secondary": true,
+    "ranking_stability_secondary": true,
+    "weights_frozen_before_new_stage2_results": true
+  },
+  "interpretation_boundaries": [
+    "Stress tests perturb input-information availability, not the underlying water-quality process.",
+    "Synthetic outages do not reproduce every real-world sensor/network failure.",
+    "2024 analyses are retrospective/post-hoc, not a fresh independent TEST claim.",
+    "Cross-architecture consistency is limited to the tested architecture families."
+  ],
+  "source_hashes": {
+    "program24": "6e210b76e5ab504a47ea46aa795a4fe35c30008ea45efeae0b8cb8f8f9c4eafd",
+    "program25": "ab0b123d512e409d2df1ca9d93da9537390bd5d7eaf1c1c44ce6f5a33adc933b",
+    "program25_amendment": "7c902618246833a08c04bb4f23bc6efcf55c6affbf259e01374cf6a402183623",
+    "program29": "8a3fe77d0c126e1eb6049fd353740708d89c8b76e4f250290257049887a39ba6",
+    "program30": "1d4300df804bdb9a39268dd6fdde7cfd4ebf5d32c61b3ecf6d7a13d3034ab07f",
+    "stage1f2_manifest": "a1ac5dee0e7c514d61edd1e3ec7c89f91e22d6a4d0e1ea3894ef314b65f273a2"
+  },
+  "next_stage": "Stage2-1 preflight and causal stress-input reconstruction audit before any new cross-architecture stress inference."
+}

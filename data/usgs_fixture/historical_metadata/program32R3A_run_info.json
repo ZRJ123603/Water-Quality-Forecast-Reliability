@@ -1,0 +1,22 @@
+{
+  "program": "32R3A_freeze_usgs_cis_adapter_protocol.py",
+  "version": "program32R3A_v1.0_2026-09-13",
+  "run_time": "2026-09-13T14:24:30",
+  "status": "PASS_USGS_CIS_ADAPTER_CONTRACT_FROZEN",
+  "feature_count": 87,
+  "mapped_channels": 5,
+  "structurally_unavailable_channels": 4,
+  "mapping_class_counts": {
+    "STRUCTURAL_UNAVAILABLE": 36,
+    "LEGAL_DERIVATION": 27,
+    "DIRECT_RECONSTRUCTION": 14,
+    "UNIDENTIFIABLE_PROVENANCE": 10
+  },
+  "model_inference": false,
+  "training": false,
+  "refit": false,
+  "tuning": false,
+  "post_result_adapter_changes_allowed": false,
+  "hard_validation_pass": true,
+  "next_action": "RUN_PROGRAM32R3B_BUILD_USGS_CIS_STATE_TENSOR"
+}

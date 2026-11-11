@@ -1,0 +1,191 @@
+{
+  "program": "24A_freeze_information_state_reliability_protocol.py",
+  "version": "program24A_v1.0_2026-08-13",
+  "frozen_at": "2026-08-13T17:46:08",
+  "scientific_role": "POST_HOC_RELIABILITY_MECHANISM_ANALYSIS",
+  "first_access_test_claim": false,
+  "upstream_2024_already_seen": true,
+  "model_training": false,
+  "model_refit": false,
+  "model_tuning": false,
+  "model_change_allowed": false,
+  "purpose": "Quantify how prediction error and the CIS-GRU-D minus GRU-D performance difference vary with causal information state.",
+  "models": {
+    "primary": [
+      "CIS-GRU-D",
+      "GRU-D"
+    ],
+    "reason": "Both frozen prediction streams are on the same TRAIN-standardized scale and have exact sample-level alignment."
+  },
+  "scope": {
+    "rows": 2730449,
+    "stations": 1724,
+    "cohort": "exact Program12 / Program21G / Program23D common 2024 cohort"
+  },
+  "state_time_anchor": "input_end / forecast decision-time information state only; no future label-side information is allowed",
+  "primary_surface": {
+    "x": {
+      "name": "worst_observation_age_hours",
+      "definition": "maximum observation_age_hours across the 9 core indicators at input_end",
+      "bins": [
+        {
+          "label": "0-4h",
+          "lower": 0.0,
+          "upper": 4.0
+        },
+        {
+          "label": ">4-12h",
+          "lower": 4.0,
+          "upper": 12.0
+        },
+        {
+          "label": ">12-24h",
+          "lower": 12.0,
+          "upper": 24.0
+        },
+        {
+          "label": ">24-48h",
+          "lower": 24.0,
+          "upper": 48.0
+        },
+        {
+          "label": ">48h",
+          "lower": 48.0,
+          "upper": null
+        }
+      ],
+      "quantile_binning": false
+    },
+    "y": {
+      "name": "missing_indicator_count_24h",
+      "definition": "sum of model_missing_mask_24h across the 9 core indicators at input_end",
+      "bins": [
+        {
+          "label": "0",
+          "values": [
+            0
+          ]
+        },
+        {
+          "label": "1",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "2-3",
+          "lower": 2,
+          "upper": 3
+        },
+        {
+          "label": "4-6",
+          "lower": 4,
+          "upper": 6
+        },
+        {
+          "label": "7-9",
+          "lower": 7,
+          "upper": 9
+        }
+      ],
+      "quantile_binning": false
+    }
+  },
+  "secondary_strata": {
+    "worst_information_delay_hours": {
+      "aggregation": "max across 9 indicators at input_end",
+      "bins_hours": [
+        "0h",
+        ">0-4h",
+        ">4-12h",
+        ">12-24h",
+        ">24h"
+      ]
+    },
+    "stale_indicator_count": {
+      "aggregation": "sum stale_mask_24h across 9 indicators at input_end",
+      "bins_count": [
+        "0",
+        "1",
+        "2-3",
+        "4-6",
+        "7-9"
+      ]
+    },
+    "max_contiguous_missing_hours": {
+      "definition": "4h * max consecutive_missing_steps across 9 indicators at input_end",
+      "bins_hours": [
+        "0h",
+        "4h",
+        "8-16h",
+        "20-48h",
+        ">48h"
+      ]
+    },
+    "updated_indicator_count": {
+      "definition": "sum update_flag across 9 indicators at input_end",
+      "bins_count": [
+        "0",
+        "1-2",
+        "3-5",
+        "6-9"
+      ]
+    }
+  },
+  "metrics": {
+    "task_metric": "RMSE on frozen TRAIN-standardized scale",
+    "macro_metric": "arithmetic mean across 15 task RMSE values",
+    "primary_delta": "CIS-GRU-D macro NRMSE - GRU-D macro NRMSE",
+    "negative_delta_favors": "CIS-GRU-D"
+  },
+  "support_gate": {
+    "minimum_distinct_stations_per_cell": 50,
+    "minimum_total_samples_per_cell": 5000,
+    "minimum_valid_rows_per_task_per_cell": 500,
+    "insufficient_cells": "reported as not estimable and excluded from inferential claims; never merged post hoc based on result direction"
+  },
+  "inference": {
+    "cluster_unit": "station_id",
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 2026,
+    "confidence_interval": "percentile 95%",
+    "primary_surface_inference": "cell-wise CIS-GRU-D minus GRU-D macro difference with station-cluster bootstrap",
+    "multiple_testing": "BH-FDR within each family of secondary strata; surface cells are treated primarily as reliability mapping rather than a collection of independent hypothesis tests"
+  },
+  "reporting": {
+    "primary_figure": "2D heatmap of CIS-GRU-D minus GRU-D macro NRMSE over worst observation age × missing indicator count",
+    "secondary_figures": [
+      "NRMSE and model-difference curves versus information delay",
+      "NRMSE and model-difference curves versus staleness",
+      "NRMSE and model-difference curves versus contiguous missing duration",
+      "NRMSE and model-difference curves versus updated-indicator count"
+    ],
+    "must_show_support": true,
+    "must_show_station_count": true,
+    "must_show_sample_count": true,
+    "must_not_hide_unfavorable_cells": true
+  },
+  "interpretation_boundary": {
+    "allowed": "association between causal information state and predictive reliability / model advantage",
+    "not_allowed": "causal effect of missingness or delay on water quality itself",
+    "2024_status": "post-hoc reliability/mechanism analysis"
+  },
+  "raw_state_contract": {
+    "source": "data/information_states/unscaled/decision_year=2024",
+    "required_suffixes": [
+      "model_missing_mask_24h",
+      "stale_mask_24h",
+      "update_flag",
+      "observation_age_hours",
+      "information_delay_hours",
+      "time_since_last_valid_hours",
+      "consecutive_missing_steps"
+    ],
+    "available_global_features": [
+      "core_valid_indicator_count",
+      "core_updated_indicator_count"
+    ],
+    "indicator_columns_pass": true
+  },
+  "next_stage": "Program24B compute frozen information-state reliability surface without changing bins, support gates, models, or metrics."
+}

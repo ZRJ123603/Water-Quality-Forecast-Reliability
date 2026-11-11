@@ -1,0 +1,283 @@
+{
+  "program": "29B",
+  "status": "FROZEN_BEFORE_PARTIAL_OUTAGE_PREDICTIONS",
+  "scientific_question": "Does the Program25 operating-domain/failure-boundary conclusion remain qualitatively robust when information loss affects only prespecified subsets of monitored channels rather than all nine channels simultaneously?",
+  "scope": {
+    "guard_cohort": "data/cohort_definitions/china_guard/guard_evaluable_cohort/program25_exact72h_guard_evaluable_cohort.parquet",
+    "guard_cohort_reused_unchanged": true,
+    "program25_source_script": "src/25B_run_frozen_contiguous_outage_evaluation.py",
+    "program25_protocol_amendment": "data/cohort_definitions/china_guard/guard_evaluable_cohort/program25A_R_protocol_amendment.json",
+    "program25_source_sha256": "f50249763dc9f224d6dfff43f656dc948bbbf762974c16941c5e16765356d4d0",
+    "program25_amendment_sha256": "7c902618246833a08c04bb4f23bc6efcf55c6affbf259e01374cf6a402183623",
+    "2024_used_for_scenario_selection": false,
+    "program29_performance_available_before_freeze": false
+  },
+  "indicators": [
+    "water_temperature",
+    "ph",
+    "dissolved_oxygen",
+    "conductivity",
+    "turbidity",
+    "permanganate_index",
+    "ammonia_nitrogen",
+    "total_phosphorus",
+    "total_nitrogen"
+  ],
+  "durations_hours": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    72
+  ],
+  "new_partial_scenario_count": 12,
+  "scenarios": [
+    {
+      "scenario_id": "B00",
+      "scenario_family": "BASELINE",
+      "scenario_label": "No outage",
+      "affected_channels": [],
+      "n_affected_channels": 0,
+      "new_program29_prediction_required": false,
+      "primary_or_secondary": "REFERENCE",
+      "rationale": "Common d=0 reference; reuse the same frozen guard cohort and baseline model predictions/semantics rather than selecting a new condition."
+    },
+    {
+      "scenario_id": "S01",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: water_temperature",
+      "affected_channels": [
+        "water_temperature"
+      ],
+      "n_affected_channels": 1,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "PRIMARY",
+      "rationale": "All nine individual channels are evaluated symmetrically; no single channel is selected from performance outcomes."
+    },
+    {
+      "scenario_id": "S02",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: ph",
+      "affected_channels": [
+        "ph"
+      ],
+      "n_affected_channels": 1,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "PRIMARY",
+      "rationale": "All nine individual channels are evaluated symmetrically; no single channel is selected from performance outcomes."
+    },
+    {
+      "scenario_id": "S03",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: dissolved_oxygen",
+      "affected_channels": [
+        "dissolved_oxygen"
+      ],
+      "n_affected_channels": 1,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "PRIMARY",
+      "rationale": "All nine individual channels are evaluated symmetrically; no single channel is selected from performance outcomes."
+    },
+    {
+      "scenario_id": "S04",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: conductivity",
+      "affected_channels": [
+        "conductivity"
+      ],
+      "n_affected_channels": 1,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "PRIMARY",
+      "rationale": "All nine individual channels are evaluated symmetrically; no single channel is selected from performance outcomes."
+    },
+    {
+      "scenario_id": "S05",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: turbidity",
+      "affected_channels": [
+        "turbidity"
+      ],
+      "n_affected_channels": 1,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "PRIMARY",
+      "rationale": "All nine individual channels are evaluated symmetrically; no single channel is selected from performance outcomes."
+    },
+    {
+      "scenario_id": "S06",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: permanganate_index",
+      "affected_channels": [
+        "permanganate_index"
+      ],
+      "n_affected_channels": 1,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "PRIMARY",
+      "rationale": "All nine individual channels are evaluated symmetrically; no single channel is selected from performance outcomes."
+    },
+    {
+      "scenario_id": "S07",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: ammonia_nitrogen",
+      "affected_channels": [
+        "ammonia_nitrogen"
+      ],
+      "n_affected_channels": 1,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "PRIMARY",
+      "rationale": "All nine individual channels are evaluated symmetrically; no single channel is selected from performance outcomes."
+    },
+    {
+      "scenario_id": "S08",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: total_phosphorus",
+      "affected_channels": [
+        "total_phosphorus"
+      ],
+      "n_affected_channels": 1,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "PRIMARY",
+      "rationale": "All nine individual channels are evaluated symmetrically; no single channel is selected from performance outcomes."
+    },
+    {
+      "scenario_id": "S09",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: total_nitrogen",
+      "affected_channels": [
+        "total_nitrogen"
+      ],
+      "n_affected_channels": 1,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "PRIMARY",
+      "rationale": "All nine individual channels are evaluated symmetrically; no single channel is selected from performance outcomes."
+    },
+    {
+      "scenario_id": "G01",
+      "scenario_family": "MEASUREMENT_FAMILY",
+      "scenario_label": "Physicochemical-channel group outage",
+      "affected_channels": [
+        "water_temperature",
+        "ph",
+        "dissolved_oxygen",
+        "conductivity",
+        "turbidity"
+      ],
+      "n_affected_channels": 5,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "PRIMARY",
+      "rationale": "Prespecified broad physicochemical measurement-family sensitivity; used as an analytical grouping, not a shared-hardware assertion."
+    },
+    {
+      "scenario_id": "G02",
+      "scenario_family": "MEASUREMENT_FAMILY",
+      "scenario_label": "Chemistry/analyzer-channel group outage",
+      "affected_channels": [
+        "permanganate_index",
+        "ammonia_nitrogen",
+        "total_phosphorus",
+        "total_nitrogen"
+      ],
+      "n_affected_channels": 4,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "PRIMARY",
+      "rationale": "Complementary chemistry/analyzer measurement-family sensitivity; analytical grouping only."
+    },
+    {
+      "scenario_id": "G03",
+      "scenario_family": "NUTRIENT_SUBGROUP",
+      "scenario_label": "Nutrient-channel group outage",
+      "affected_channels": [
+        "ammonia_nitrogen",
+        "total_phosphorus",
+        "total_nitrogen"
+      ],
+      "n_affected_channels": 3,
+      "new_program29_prediction_required": true,
+      "primary_or_secondary": "SECONDARY",
+      "rationale": "Prespecified nutrient-focused subgroup sensitivity; secondary supporting analysis."
+    },
+    {
+      "scenario_id": "R09",
+      "scenario_family": "PROGRAM25_REFERENCE",
+      "scenario_label": "All-nine-channel blackout (Program25 reference)",
+      "affected_channels": [
+        "water_temperature",
+        "ph",
+        "dissolved_oxygen",
+        "conductivity",
+        "turbidity",
+        "permanganate_index",
+        "ammonia_nitrogen",
+        "total_phosphorus",
+        "total_nitrogen"
+      ],
+      "n_affected_channels": 9,
+      "new_program29_prediction_required": false,
+      "primary_or_secondary": "REFERENCE",
+      "rationale": "Existing Program25 stress reference. Reuse authoritative Program25 results; do not regenerate or treat as a newly selected Program29 test."
+    }
+  ],
+  "stress_operator": {
+    "rule": "For affected channels only, apply the same contiguous-outage semantics used by Program25B over the final d hours before each decision time. All unaffected channels remain exactly as observed in the frozen guard-evaluable cohort.",
+    "affected_channel_state_consistency_required": true,
+    "unaffected_channel_values_and_states_must_remain_unchanged": true,
+    "no_new_imputation_rule": true,
+    "no_carry_backward_from_future": true,
+    "same_decision_times_across_scenarios": true,
+    "same_guard_cohort_across_scenarios_and_durations": true
+  },
+  "models": {
+    "models_compared": [
+      "CIS_GRUD",
+      "GRUD"
+    ],
+    "checkpoints_reused_frozen": true,
+    "retraining": false,
+    "hyperparameter_search": false,
+    "calibration_update": false
+  },
+  "primary_descriptive_endpoints": [
+    "macro_NRMSE_by_scenario_and_duration",
+    "delta_NRMSE_CIS_minus_GRUD_by_scenario_and_duration",
+    "relative_degradation_from_d0_within_model",
+    "first_duration_interval_crossing_5pct_degradation",
+    "first_duration_interval_crossing_10pct_degradation",
+    "first_duration_interval_crossing_20pct_degradation",
+    "first_duration_interval_of_model_ranking_reversal_if_any"
+  ],
+  "secondary_endpoints": [
+    "per_target_horizon_NRMSE",
+    "station_level_error_summaries"
+  ],
+  "failure_boundary_rules": {
+    "relative_degradation_thresholds": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "boundary_definition": "First tested duration interval in which relative macro-NRMSE degradation from d=0 crosses the frozen threshold; identical logic to Program25.",
+    "thresholds_changed_from_program25": false
+  },
+  "uncertainty_and_multiplicity": {
+    "descriptive_surface": "All scenario-duration results are reported descriptively; no significance language is attached to the full surface.",
+    "prespecified_inferential_endpoints_hours": [
+      24,
+      72
+    ],
+    "paired_station_cluster_bootstrap_reps": 5000,
+    "contrast": "CIS_GRUD_minus_GRUD_macro_NRMSE",
+    "fdr": "Benjamini-Hochberg FDR is applied separately within the 12 new partial-channel scenarios at 24 h and at 72 h.",
+    "fdr_alpha": 0.05,
+    "program25_all9_reference_included_in_new_fdr_family": false
+  },
+  "interpretation_boundaries": [
+    "Program29 is a controlled input-information stress sensitivity analysis, not a causal water-quality intervention.",
+    "Measurement-family groupings are analytical sensitivity groupings and do not assert common physical hardware failure.",
+    "Results characterize tested operating-domain robustness under prespecified channel-loss patterns; they do not enumerate every possible outage combination.",
+    "Adverse, null, ranking-reversal, and non-monotonic findings must be retained."
+  ],
+  "protocol_sha256": "67088cf8a1f8a9c86309f39c26fd4cbb45fef1d60a8233a5c18a6d09786e1897"
+}

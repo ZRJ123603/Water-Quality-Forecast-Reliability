@@ -1,0 +1,73 @@
+{
+  "program": "12_evaluate_forecast_model.py",
+  "version": "program12_v1.1_2026-08-09",
+  "registered_at": "2026-08-09T17:07:15",
+  "protocol": {
+    "prediction_chunk_days": 2,
+    "batch_size": 512,
+    "device": "auto",
+    "bootstrap_reps": 1000,
+    "bootstrap_seed": 2026,
+    "ci_level": 0.95,
+    "bootstrap_cluster": "station",
+    "plot_samples_per_task": 2500,
+    "primary_comparator": "plain_lstm_ensemble",
+    "scope_rule": "train_seen_stations"
+  },
+  "model_names": [
+    "persistence",
+    "seasonal_mean",
+    "ridge",
+    "plain_lstm_ensemble",
+    "async_state_tcn_ensemble"
+  ],
+  "main_seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "baseline_seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "hashes": {
+    "program10_source": "e2a5c5f76e39f99da4964607bc1d898fdd0bf4b762e705957a189e77abd537bd",
+    "program11_source": "91c69fa20ebac69cd14130a9186a62cfc10a3aa7a4bb592fd9c7db03cbe07ca3",
+    "program12_config": "24abd64b3459742374e6eb7c00eadaadd780e1b25fc169c747fdb1698cbe6ffb",
+    "train_index": "136028ac742470c29934a7e8b5538043832ae6b30a18e7120c28cc4798ade432",
+    "scaler": "5ec3503cd0a1f6c2248fceac0097c86003cec03ec4c55ded221acc05cb956166",
+    "baseline_config": "46fc4512d00c1c700e26e3ea3a5fc4dc1ca3e2d27b13b10101868601b09d538a",
+    "final_feature_config": "4b371d908a2ddb917ddc174e565df5d42eea59be05187db140dcb8ef37284d4d",
+    "frozen_main_config": "ede4d0c8a4f85d55938400e287015bcd1f370d8660f7666f826ddf91348be3d0",
+    "program09_validation": "0d87e09ed45cf6d2189c65b1bfa52e38b32fdef3695235cb0094b00454532352",
+    "program10_validation": "1c90f48890eeec3db05b562abf5ba2b54619538be81b980be3f083eaacb7f8f5",
+    "program11_validation": "d98c125520fd4a0e8ad6beed7a8772233b53282716a23bd777c85506a1b26862",
+    "seasonal_mean_config": "2cf790bdf4cf9397fb2c2f94ef2d6d3ad97198798e0e366fca02a65f2cfbd379",
+    "persistence_config": "a8b21170229df87e9c47bc9f6dcaac6ff594fb8e1c0face989110d93db0d83ee",
+    "plain_lstm_seed_2026": "fd22eaf570bf919ded1d20aba2809f661b4972b6e3b57b95def065ee132902f2",
+    "plain_lstm_seed_2027": "7317f553241d1ff954b62e6416f366f1d2e85a2e0fcf32b27c2234c3a0c1206b",
+    "plain_lstm_seed_2028": "b8086ddcc6445f2d17f92524914fd7f310a57badc5783cc61dc2968c0657ef51",
+    "main_seed_2026": "2dc8368ca406e60777426c3249462aa0bd8197c8899be7d9b3e79bf88c79d4f2",
+    "main_seed_2027": "d35bf2dc8bc2c5fdf7dfae16f648e3f757df48fb10af28f10bbc6a79343d8ade",
+    "main_seed_2028": "b173e7b8ed72c6a64966f43e8a8c378bf4ee84a46a1089d03051a4519065ba30",
+    "ridge_dissolved_oxygen__4h": "b62a862371b0f3f6cb78e768f9e4027438597d7b80bc11f62068fe565ff290be",
+    "ridge_dissolved_oxygen__12h": "f805abef5c6097681577d47d46c64a90594a5e573a43176d279341a9b9b5319f",
+    "ridge_dissolved_oxygen__24h": "846717cd4589b196a6b38b5d00e10930b5aa921b2094500dbbfd1d5b0bd6ac96",
+    "ridge_ammonia_nitrogen__4h": "5fb9652112553880ab234f5d8a18a6055214ce7dca101a42b95cf01e50c5ea79",
+    "ridge_ammonia_nitrogen__12h": "8a8226e0511d4bca1e93d7b9a54c1d04a03b41aa49bc97e6bd00f90be81a48df",
+    "ridge_ammonia_nitrogen__24h": "98c0d20af266a9596b0b8b857c1421a18de7e1a70c76f1a4de2dc2a3e881fecc",
+    "ridge_total_phosphorus__4h": "32f2f54ae7ef225aa661ad7fd6264f0fff66bcd17ffbcc270570423c5efaae06",
+    "ridge_total_phosphorus__12h": "8e9a21ba54f81d2cba1a8f0850b781fd0bfad371da6202f3fa7e7833a3d5ea89",
+    "ridge_total_phosphorus__24h": "e238275c9e6f9cedc7484a0378e92a389bd0420c983b4c086390de9f0fa8e93c",
+    "ridge_permanganate_index__4h": "3e898427070c4e47335d816783231d52960a8823bfc549c32cec93f7b490c761",
+    "ridge_permanganate_index__12h": "1eb0f3891f0277108323cda4988e4d7b5a888936ea292fd02883351e9a550282",
+    "ridge_permanganate_index__24h": "51b77976acf0fb2d64c77fa527bcf9b62991b44f824979b684306d0dfcfd3368",
+    "ridge_total_nitrogen__4h": "627cd19b5548f12cfa8db2ea882d721cebec98eff17d2bf730b3a6d3bcda1ff3",
+    "ridge_total_nitrogen__12h": "61df8631870b7e7faac374bfe815bff3f2cb360dadeb53da1bb9b88488412a3c",
+    "ridge_total_nitrogen__24h": "1d084162e6debea7da9c26bbb52d7554d638270fe0d067b546112b99bbeb8ccc",
+    "test_index": "d1b9eb970f3c27b380819be606306a36ab6e36aaa03667e9abadf7684a2094f4",
+    "test_state_manifest_metadata_sha256": "d88e5760a5283c725d1bf5b25b6bbe1b5d8d0f7072d5f6639b4e05e589df66bc",
+    "test_state_shard_count": 12
+  }
+}

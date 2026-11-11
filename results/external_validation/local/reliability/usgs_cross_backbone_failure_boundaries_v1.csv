@@ -1,0 +1,13 @@
+﻿family,model,relative_degradation_threshold,tested_duration_boundary,previous_tested_duration_hours,first_tested_crossing_duration_hours,decimal_interpolation_used
+GRU,GRU-D,0.05,"(0,4] h",0,4,False
+GRU,GRU-D,0.1,"(4,8] h",4,8,False
+GRU,GRU-D,0.2,"(16,24] h",16,24,False
+GRU,CIS-GRU-D,0.05,"(0,4] h",0,4,False
+GRU,CIS-GRU-D,0.1,"(0,4] h",0,4,False
+GRU,CIS-GRU-D,0.2,"(0,4] h",0,4,False
+LSTM,PlainLSTM,0.05,"(32,48] h",32,48,False
+LSTM,PlainLSTM,0.1,"(48,72] h",48,72,False
+LSTM,PlainLSTM,0.2,"(48,72] h",48,72,False
+LSTM,IS-LSTM,0.05,"(8,12] h",8,12,False
+LSTM,IS-LSTM,0.1,"(16,24] h",16,24,False
+LSTM,IS-LSTM,0.2,"(24,32] h",24,32,False

@@ -1,0 +1,54 @@
+{
+  "program": "21D",
+  "role": "Freeze post-hoc GRU-D formal benchmark protocol",
+  "scientific_status": "FROZEN_AFTER_SINGLE_CONFIGURATION_FEASIBILITY_PILOT",
+  "post_hoc_baseline": true,
+  "first_access_test": false,
+  "test_used_for_tuning": false,
+  "test_2024_read": false,
+  "hyperparameter_search": false,
+  "feasibility_pilot_configuration_count": 1,
+  "configuration_selection_statement": "The single feasibility configuration used in Program21C is frozen without a validation grid search to avoid post-hoc over-tuning.",
+  "train_year": 2022,
+  "validation_year": 2023,
+  "train_sample_budget": 600000,
+  "validation_tuning_budget": 120000,
+  "train_station_count": 1911,
+  "validation_station_count": 1913,
+  "history_steps": 12,
+  "history_interval_hours": 4,
+  "history_elapsed_span_hours": 44,
+  "input_semantics": {
+    "X": "standardized raw_causal_value only where M=1",
+    "M": "update_flag==1 AND source_missing_mask==0 AND raw_causal_value finite",
+    "Delta": "canonical GRU-D recurrence on continuous causal decision-time timeline",
+    "X_last0": "most recent valid causal measurement before the sequence boundary; TRAIN-mean fallback when unavailable",
+    "observation_age_used": false,
+    "information_delay_used": false,
+    "revision_identity_used": false,
+    "staleness_used": false
+  },
+  "model_config": {
+    "model": "GRU-D",
+    "hidden_size": 64,
+    "dropout": 0.1,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 20,
+    "patience": 4,
+    "seed_policy_formal": [
+      2026,
+      2027,
+      2028
+    ],
+    "input_size": 9,
+    "output_size": 15
+  },
+  "formal_seed_policy": [
+    2026,
+    2027,
+    2028
+  ],
+  "next_stage": "Build formal GRU-D tensors for the frozen national TRAIN and VALIDATION tuning cohorts."
+}

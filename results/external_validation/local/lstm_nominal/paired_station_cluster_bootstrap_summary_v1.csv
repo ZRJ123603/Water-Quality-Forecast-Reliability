@@ -1,0 +1,4 @@
+﻿quantity,bootstrap_mean,bootstrap_median,ci_lower,ci_upper,bootstrap_repetitions,bootstrap_seed,cluster_unit,paired_between_models
+plain_lstm_macro_nrmse,0.5122204619590569,0.5115192057870894,0.4520303423656987,0.5780725559141124,5000,2026,monitoring_location_id,True
+is_lstm_macro_nrmse,0.5289263114788096,0.5296579105137682,0.4567419780144085,0.5989313158774423,5000,2026,monitoring_location_id,True
+is_minus_plain_macro_nrmse,0.01670584951975265,0.015115114224847792,-0.017666580791326054,0.05927149121015766,5000,2026,monitoring_location_id,True

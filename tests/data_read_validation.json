@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "parquet_files_fully_decoded": 36,
+  "decoded_rows_by_group": {
+    "panel": 1252075,
+    "observations": 6655977,
+    "revisions": 47428,
+    "train": 188094,
+    "validation": 346108,
+    "test": 304492
+  },
+  "decoded_rows_total": 8794174,
+  "float_precision": "Original Float64 stored values; no compression downcast",
+  "formal_metrics_recomputed": false,
+  "runtime_seconds": 2.203
+}

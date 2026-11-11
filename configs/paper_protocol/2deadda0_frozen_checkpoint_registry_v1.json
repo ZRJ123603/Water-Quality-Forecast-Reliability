@@ -1,0 +1,74 @@
+{
+  "program": "EMS-V2 Stage4C-6A",
+  "version": "v1",
+  "status": "FROZEN_SECONDARY_LSTM_PAIR_CHECKPOINTS",
+  "created_utc": "2026-10-22T09:00:48.653200+00:00",
+  "models": [
+    "PlainLSTM",
+    "IS-LSTM"
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "final_external_evaluation_read": false,
+  "hyperparameter_search": false,
+  "architecture_search": false,
+  "registry": [
+    {
+      "model": "PlainLSTM",
+      "seed": 2026,
+      "best_epoch": 12,
+      "best_validation_pooled_scaled_mse": 0.20877631313829537,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_secondary_lstm_pair_v1/plainlstm_seed2026_best.pt",
+      "sha256": "9544117a180a1e1d7e77f20d2ea2dd64c7d5a98568d34b1683cc46a4afd57c65",
+      "trainable_parameters": 20675
+    },
+    {
+      "model": "PlainLSTM",
+      "seed": 2027,
+      "best_epoch": 12,
+      "best_validation_pooled_scaled_mse": 0.30153407820736067,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_secondary_lstm_pair_v1/plainlstm_seed2027_best.pt",
+      "sha256": "c5067957f2653eafcfbac1336e0f5a5f44703d114293f97c0463e48dc044bdc2",
+      "trainable_parameters": 20675
+    },
+    {
+      "model": "PlainLSTM",
+      "seed": 2028,
+      "best_epoch": 12,
+      "best_validation_pooled_scaled_mse": 0.2399587975927146,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_secondary_lstm_pair_v1/plainlstm_seed2028_best.pt",
+      "sha256": "8cca40d778149c4b27e74cc644c1170401a9da90000dd615c372954a14729ae7",
+      "trainable_parameters": 20675
+    },
+    {
+      "model": "IS-LSTM",
+      "seed": 2026,
+      "best_epoch": 10,
+      "best_validation_pooled_scaled_mse": 0.3124038818849617,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_secondary_lstm_pair_v1/is_lstm_seed2026_best.pt",
+      "sha256": "62fe834dd86743ebaba41731bb8749b75e31e6eaf920fd861d7130e23280355c",
+      "trainable_parameters": 25243
+    },
+    {
+      "model": "IS-LSTM",
+      "seed": 2027,
+      "best_epoch": 10,
+      "best_validation_pooled_scaled_mse": 0.2895840564406062,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_secondary_lstm_pair_v1/is_lstm_seed2027_best.pt",
+      "sha256": "9aa490119956604a442ac0dcabf0b881c90e3ea5b104af3d74443a9a0082c12b",
+      "trainable_parameters": 25243
+    },
+    {
+      "model": "IS-LSTM",
+      "seed": 2028,
+      "best_epoch": 12,
+      "best_validation_pooled_scaled_mse": 0.26608622600754583,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_secondary_lstm_pair_v1/is_lstm_seed2028_best.pt",
+      "sha256": "0aa5f40aa5e62882147196e71a1cc7eb86b95b4fff6e3755a2a371633be2a0c6",
+      "trainable_parameters": 25243
+    }
+  ]
+}

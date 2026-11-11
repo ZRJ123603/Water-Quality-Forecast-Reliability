@@ -1,0 +1,343 @@
+{
+  "program": "30B_freeze_recovery_from_outage_protocol.py",
+  "version": "program30B_v1.0_2026-08-15",
+  "freeze_time": "2026-08-15T13:27:44",
+  "status": "FROZEN_BEFORE_RECOVERY_PREDICTIONS",
+  "scientific_role": "PRE_INFERENCE_RECOVERY_PROTOCOL_FREEZE",
+  "upstream_authority": {
+    "program29B_protocol_sha256": "67088cf8a1f8a9c86309f39c26fd4cbb45fef1d60a8233a5c18a6d09786e1897",
+    "program30A_status": "PROGRAM30A_PASS_PROTOCOL_FREEZE_READY",
+    "program30A_hard_validation_pass": true
+  },
+  "scope": {
+    "rows": 2723227,
+    "stations": 1723,
+    "cohort_rule": "Same Program29 exact72h guard-evaluable common cohort"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: water_temperature",
+      "affected_channels": [
+        "water_temperature"
+      ],
+      "n_affected_channels": 1,
+      "new_recovery_inference_required": true
+    },
+    {
+      "scenario_id": "S02",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: ph",
+      "affected_channels": [
+        "ph"
+      ],
+      "n_affected_channels": 1,
+      "new_recovery_inference_required": true
+    },
+    {
+      "scenario_id": "S03",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: dissolved_oxygen",
+      "affected_channels": [
+        "dissolved_oxygen"
+      ],
+      "n_affected_channels": 1,
+      "new_recovery_inference_required": true
+    },
+    {
+      "scenario_id": "S04",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: conductivity",
+      "affected_channels": [
+        "conductivity"
+      ],
+      "n_affected_channels": 1,
+      "new_recovery_inference_required": true
+    },
+    {
+      "scenario_id": "S05",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: turbidity",
+      "affected_channels": [
+        "turbidity"
+      ],
+      "n_affected_channels": 1,
+      "new_recovery_inference_required": true
+    },
+    {
+      "scenario_id": "S06",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: permanganate_index",
+      "affected_channels": [
+        "permanganate_index"
+      ],
+      "n_affected_channels": 1,
+      "new_recovery_inference_required": true
+    },
+    {
+      "scenario_id": "S07",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: ammonia_nitrogen",
+      "affected_channels": [
+        "ammonia_nitrogen"
+      ],
+      "n_affected_channels": 1,
+      "new_recovery_inference_required": true
+    },
+    {
+      "scenario_id": "S08",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: total_phosphorus",
+      "affected_channels": [
+        "total_phosphorus"
+      ],
+      "n_affected_channels": 1,
+      "new_recovery_inference_required": true
+    },
+    {
+      "scenario_id": "S09",
+      "scenario_family": "SINGLE_CHANNEL",
+      "scenario_label": "Single-channel outage: total_nitrogen",
+      "affected_channels": [
+        "total_nitrogen"
+      ],
+      "n_affected_channels": 1,
+      "new_recovery_inference_required": true
+    },
+    {
+      "scenario_id": "G01",
+      "scenario_family": "MEASUREMENT_FAMILY",
+      "scenario_label": "Physicochemical-channel group outage",
+      "affected_channels": [
+        "water_temperature",
+        "ph",
+        "dissolved_oxygen",
+        "conductivity",
+        "turbidity"
+      ],
+      "n_affected_channels": 5,
+      "new_recovery_inference_required": true
+    },
+    {
+      "scenario_id": "G02",
+      "scenario_family": "MEASUREMENT_FAMILY",
+      "scenario_label": "Chemistry/analyzer-channel group outage",
+      "affected_channels": [
+        "permanganate_index",
+        "ammonia_nitrogen",
+        "total_phosphorus",
+        "total_nitrogen"
+      ],
+      "n_affected_channels": 4,
+      "new_recovery_inference_required": true
+    },
+    {
+      "scenario_id": "G03",
+      "scenario_family": "NUTRIENT_SUBGROUP",
+      "scenario_label": "Nutrient-channel group outage",
+      "affected_channels": [
+        "ammonia_nitrogen",
+        "total_phosphorus",
+        "total_nitrogen"
+      ],
+      "n_affected_channels": 3,
+      "new_recovery_inference_required": true
+    }
+  ],
+  "recovery_intervention": {
+    "preceding_outage_hours": 24,
+    "recovery_elapsed_hours": [
+      0,
+      4,
+      8,
+      12,
+      24,
+      48
+    ],
+    "affected_channel_rule": "Exactly the frozen affected-channel set of each Program29 scenario",
+    "suppression_interval": "(input_end-r-24h, input_end-r]",
+    "post_outage_rule": "Valid updates are again allowed during the final r hours before input_end",
+    "r0_reference": "Exact Program29C 24h trailing partial-channel outage",
+    "unperturbed_reference": "Program29C d=0 condition",
+    "maximum_required_causal_lookback_hours": 72,
+    "program25_all9_new_recovery_inference": false
+  },
+  "metrics": {
+    "primary_recovery_gain": {
+      "definition": "macro_NRMSE(r) - macro_NRMSE(r=0)",
+      "beneficial_direction": "negative",
+      "primary_recovery_endpoints_hours": [
+        4,
+        24
+      ]
+    },
+    "secondary": {
+      "full_recovery_curve_hours": [
+        0,
+        4,
+        8,
+        12,
+        24,
+        48
+      ],
+      "residual_degradation_vs_unperturbed": "macro_NRMSE(r)/macro_NRMSE(unperturbed)-1",
+      "recovery_fraction": "[macro_NRMSE(r=0)-macro_NRMSE(r)] / [macro_NRMSE(r=0)-macro_NRMSE(unperturbed)]",
+      "model_contrast": "CIS-GRU-D minus GRU-D macro NRMSE at each recovery time",
+      "return_within_baseline_thresholds": [
+        0.05,
+        0.1,
+        0.2
+      ],
+      "recovery_time_reporting": "tested-grid interval-censored only; no decimal interpolation"
+    }
+  },
+  "bootstrap": {
+    "cluster_unit": "station_id",
+    "draws": 5000,
+    "seed": 2026,
+    "ci": "percentile 95%",
+    "paired_design": true,
+    "station_resampling_weights_aligned_across_models_and_recovery_times": true
+  },
+  "multiplicity": {
+    "primary_fdr_families": [
+      {
+        "family_id": "F01_CIS_4H",
+        "model": "CIS-GRU-D",
+        "recovery_hours": 4,
+        "hypotheses": 12,
+        "members": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "G01",
+          "G02",
+          "G03"
+        ],
+        "contrast": "macro_NRMSE(r=4h) - macro_NRMSE(r=0h)",
+        "beneficial_direction": "negative",
+        "adjustment": "BH-FDR",
+        "alpha": 0.05
+      },
+      {
+        "family_id": "F02_GRUD_4H",
+        "model": "GRU-D",
+        "recovery_hours": 4,
+        "hypotheses": 12,
+        "members": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "G01",
+          "G02",
+          "G03"
+        ],
+        "contrast": "macro_NRMSE(r=4h) - macro_NRMSE(r=0h)",
+        "beneficial_direction": "negative",
+        "adjustment": "BH-FDR",
+        "alpha": 0.05
+      },
+      {
+        "family_id": "F03_CIS_24H",
+        "model": "CIS-GRU-D",
+        "recovery_hours": 24,
+        "hypotheses": 12,
+        "members": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "G01",
+          "G02",
+          "G03"
+        ],
+        "contrast": "macro_NRMSE(r=24h) - macro_NRMSE(r=0h)",
+        "beneficial_direction": "negative",
+        "adjustment": "BH-FDR",
+        "alpha": 0.05
+      },
+      {
+        "family_id": "F04_GRUD_24H",
+        "model": "GRU-D",
+        "recovery_hours": 24,
+        "hypotheses": 12,
+        "members": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "G01",
+          "G02",
+          "G03"
+        ],
+        "contrast": "macro_NRMSE(r=24h) - macro_NRMSE(r=0h)",
+        "beneficial_direction": "negative",
+        "adjustment": "BH-FDR",
+        "alpha": 0.05
+      }
+    ],
+    "fdr_method": "Benjamini-Hochberg",
+    "alpha": 0.05,
+    "secondary_curves_and_recovery_boundaries": "raw paired station-bootstrap uncertainty; not additional BH-FDR families"
+  },
+  "scientific_boundaries": {
+    "model_inference_in_program30B": false,
+    "model_training": false,
+    "model_refit": false,
+    "model_tuning": false,
+    "scaler_refit": false,
+    "test_used_for_tuning": false,
+    "scenario_selection_by_performance": false,
+    "recovery_time_selection_by_performance": false,
+    "outage_duration_selection_by_program29_outcomes": false,
+    "threshold_selection_after_results": false,
+    "recovery_time_interpolation": false,
+    "program29_performance_workbook_read": false
+  },
+  "checks": {
+    "program30A_hard_validation_pass": true,
+    "program30A_status_freeze_ready": true,
+    "program30A_program29_hash_match": true,
+    "same_12_frozen_program29_scenarios": true,
+    "preceding_outage_is_prespecified_24h": true,
+    "recovery_grid_exact": true,
+    "recovery_grid_4h_aligned": true,
+    "maximum_required_lookback_72h": true,
+    "primary_recovery_endpoints_exact": true,
+    "bootstrap_draws_5000": true,
+    "bootstrap_seed_2026": true,
+    "cluster_unit_station": true,
+    "failure_recovery_thresholds_inherited": true,
+    "no_decimal_recovery_time_interpolation": true,
+    "no_program29_performance_workbook_read": true,
+    "no_recovery_predictions_generated": true,
+    "no_model_training_refit_tuning": true,
+    "no_scenario_selection_from_outcomes": true,
+    "no_recovery_time_selection_from_outcomes": true,
+    "no_existing_project_assets_modified": true
+  },
+  "protocol_sha256": "ed36886b776eb883b3f394dd11ab07c07516d0ea47e388cde44ddd6b99050265"
+}

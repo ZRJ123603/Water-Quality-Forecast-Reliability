@@ -1,0 +1,4 @@
+metric,definition
+NRMSE_train_std,RMSE / corresponding TRAIN target-horizon label standard deviation
+NRMSE_train_p99_p01,RMSE / (TRAIN P99 - TRAIN P01)
+R2,1 - SSE/SST on VALIDATION

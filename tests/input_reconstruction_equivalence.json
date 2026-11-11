@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "scope": "Eight original 2023 VALIDATION sample IDs matched to saved original full input tensor rows; no TEST inference",
+  "arrays": {
+    "X": {
+      "shape": [
+        8,
+        12,
+        9
+      ],
+      "max_abs_difference": 0.0
+    },
+    "M": {
+      "shape": [
+        8,
+        12,
+        9
+      ],
+      "max_abs_difference": 0.0
+    },
+    "Delta": {
+      "shape": [
+        8,
+        12,
+        9
+      ],
+      "max_abs_difference": 0.0
+    },
+    "X_last0": {
+      "shape": [
+        8,
+        9
+      ],
+      "max_abs_difference": 0.0
+    },
+    "Y": {
+      "shape": [
+        8,
+        15
+      ],
+      "max_abs_difference": 0.0
+    },
+    "Y_mask": {
+      "shape": [
+        8,
+        15
+      ],
+      "max_abs_difference": 0.0
+    },
+    "S": {
+      "shape": [
+        8,
+        12,
+        87
+      ],
+      "max_abs_difference": 0.0
+    },
+    "LSTM_base": {
+      "shape": [
+        8,
+        12,
+        22
+      ],
+      "max_abs_difference": 0.0
+    }
+  }
+}

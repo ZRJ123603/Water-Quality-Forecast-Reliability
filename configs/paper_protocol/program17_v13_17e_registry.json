@@ -1,0 +1,33 @@
+{
+  "program": "17_run_block_outage_tests_v1_3_1.py",
+  "version": "program17_v1.3_phase17E_scalerfix_2026-08-11",
+  "frozen_at": "2026-08-11T11:40:23",
+  "plan_json_sha256": "04004e15ade945c4d250178a6767bc95b6350ff72d69c2f3959826dffee8d7ec",
+  "plan_xlsx_sha256": "09a4fa269701b73c30680b9ac0daa2b5ab4085c9f1e5a84dfd7d813638d1c2fa",
+  "program17b_script_sha256": "b56998e4fb197d4c05d1aa2c4baf82af8af3d50c28e6601da09d9e74681a1c3f",
+  "scaler_sha256_for_train_run_inverse": "5ec3503cd0a1f6c2248fceac0097c86003cec03ec4c55ded221acc05cb956166",
+  "upstream_validation_hashes": {
+    "17b": "d0c3ddc9531028553b1d11a16193270ccc2f0224411e55c61d1d1a228004f6b1",
+    "17c": "60c1f53c019e27815c84ff84fa0b54f012e726f337d657b64d50263d83ac7067",
+    "17d": "058126afc60a831ae8f4b5488e98cdb800174969032de4c184e56a9c391199da"
+  },
+  "frozen_model_data_hashes": {
+    "scaler": "5ec3503cd0a1f6c2248fceac0097c86003cec03ec4c55ded221acc05cb956166",
+    "test_index": "d1b9eb970f3c27b380819be606306a36ab6e36aaa03667e9abadf7684a2094f4",
+    "program12_predictions": "1950ba6009b8dd545b1afb5d37730f9f51e89abc94142049eca861afe00c853f",
+    "main_frozen_config": "ede4d0c8a4f85d55938400e287015bcd1f370d8660f7666f826ddf91348be3d0"
+  },
+  "train_state_root": "data/train_validation_test_splits/train/state_shards",
+  "train_state_file_count": 12,
+  "protocol": {
+    "duration_source": "2022 TRAIN only",
+    "quantile_rule": "empirical_higher",
+    "outage_scope": "all_9_indicators_network_wide",
+    "outage_alignment": "trailing_block_ending_at_forecast_origin",
+    "max_outage_hours": 72,
+    "model_refit": false,
+    "scaler_refit": false,
+    "labels_changed": false,
+    "post_test_diagnostic": true
+  }
+}

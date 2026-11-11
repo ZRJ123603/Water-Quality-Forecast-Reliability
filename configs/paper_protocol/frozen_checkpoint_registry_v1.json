@@ -1,0 +1,70 @@
+{
+  "program": "EMS-V2 Stage4C-3",
+  "version": "v1",
+  "status": "FROZEN_PRIMARY_PAIR_CHECKPOINTS",
+  "created_utc": "2026-10-22T03:26:11.256416+00:00",
+  "models": [
+    "GRU-D",
+    "CIS-GRU-D"
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "train_split": "2022Q1/Q2/Q3",
+  "validation_split": "2022Q4",
+  "final_external_evaluation_read": false,
+  "hyperparameter_search": false,
+  "architecture_search": false,
+  "registry": [
+    {
+      "model": "CIS-GRU-D",
+      "seed": 2026,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_primary_pair_v1/checkpoints/cis_grud_seed_2026.pt",
+      "sha256": "e77a637deb37dde37dde11123d94ae1f287ca7d0aca60f4908357bc9bbf6f582",
+      "best_epoch": 20,
+      "best_validation_pooled_scaled_mse": 0.1273261466658259
+    },
+    {
+      "model": "CIS-GRU-D",
+      "seed": 2027,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_primary_pair_v1/checkpoints/cis_grud_seed_2027.pt",
+      "sha256": "88074fd75c252727b92714006c1d19f53d08f6c2bae2a8790a938c9e41f389ad",
+      "best_epoch": 20,
+      "best_validation_pooled_scaled_mse": 0.11028781425522034
+    },
+    {
+      "model": "CIS-GRU-D",
+      "seed": 2028,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_primary_pair_v1/checkpoints/cis_grud_seed_2028.pt",
+      "sha256": "667bd5d4f46ccec72c4c090381239274371f9bef39d93dd96f45d3237d64517a",
+      "best_epoch": 8,
+      "best_validation_pooled_scaled_mse": 0.13876700688557453
+    },
+    {
+      "model": "GRU-D",
+      "seed": 2026,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_primary_pair_v1/checkpoints/grud_seed_2026.pt",
+      "sha256": "336a4b3a95d2ddf2bd9a49587ebd4520c128ae4d37ba83c730f9babd28fb9bfe",
+      "best_epoch": 20,
+      "best_validation_pooled_scaled_mse": 0.09696683203838916
+    },
+    {
+      "model": "GRU-D",
+      "seed": 2027,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_primary_pair_v1/checkpoints/grud_seed_2027.pt",
+      "sha256": "555fadfe3b24d84248e17afd6eddb1b8bb0af3c72dad36fe30d8f8b5dce179f8",
+      "best_epoch": 15,
+      "best_validation_pooled_scaled_mse": 0.09674160212398054
+    },
+    {
+      "model": "GRU-D",
+      "seed": 2028,
+      "checkpoint_path": "data/model_ready/checkpoints/ems/stage4c_usgs_primary_pair_v1/checkpoints/grud_seed_2028.pt",
+      "sha256": "834335937d34dfeeb1b03b91cb33831577896c243eb9f5127310250a565af25d",
+      "best_epoch": 9,
+      "best_validation_pooled_scaled_mse": 0.0956473312224729
+    }
+  ]
+}

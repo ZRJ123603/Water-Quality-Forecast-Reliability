@@ -1,0 +1,7 @@
+﻿model,relative_degradation_threshold,tested_duration_boundary,decimal_interpolation_used
+PlainLSTM,0.05,"(32,48] h",False
+PlainLSTM,0.1,"(48,72] h",False
+PlainLSTM,0.2,"(48,72] h",False
+IS-LSTM,0.05,"(8,12] h",False
+IS-LSTM,0.1,"(16,24] h",False
+IS-LSTM,0.2,"(24,32] h",False

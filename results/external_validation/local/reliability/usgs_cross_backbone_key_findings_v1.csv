@@ -1,0 +1,3 @@
+﻿family,baseline_model,information_state_model,d0_baseline_macro_nrmse,d0_information_state_macro_nrmse,d0_info_minus_baseline,d0_ci_lower,d0_ci_upper,d0_reliably_separated,first_tested_duration_info_state_worse_reliably_hours,maximum_observed_info_minus_baseline,duration_of_maximum_observed_contrast_hours,interpretation
+GRU,GRU-D,CIS-GRU-D,0.3550372122349197,0.3561951561751404,0.0011579439402207,-0.0122708762381938,0.0161957799913785,False,4,0.7577750416318674,48,nominal equivalence -> immediate robustness divergence
+LSTM,PlainLSTM,IS-LSTM,0.5198218918416126,0.535432251624032,0.0156103597824193,-0.0177429421975464,0.056548281721618,False,32,0.2292832309425838,48,nominal equivalence -> delayed but clear robustness divergence

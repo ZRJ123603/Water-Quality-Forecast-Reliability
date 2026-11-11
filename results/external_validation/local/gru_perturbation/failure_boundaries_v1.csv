@@ -1,0 +1,7 @@
+﻿model,relative_degradation_threshold,tested_duration_boundary,decimal_interpolation_used
+GRU-D,0.05,"(0,4] h",False
+GRU-D,0.1,"(4,8] h",False
+GRU-D,0.2,"(16,24] h",False
+CIS-GRU-D,0.05,"(0,4] h",False
+CIS-GRU-D,0.1,"(0,4] h",False
+CIS-GRU-D,0.2,"(0,4] h",False

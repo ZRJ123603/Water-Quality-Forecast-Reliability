@@ -1,0 +1,10 @@
+{
+  "GRU-D": "configs/compact_reproduction/checkpoints/GRU_D_seed2026.pt",
+  "CIS-GRU-D": "configs/compact_reproduction/checkpoints/CIS_GRU_D_seed2026.pt",
+  "PlainLSTM64": "configs/compact_reproduction/checkpoints/PlainLSTM64_seed2026.pt",
+  "IS-LSTM": "configs/compact_reproduction/checkpoints/IS_LSTM_seed2026.pt",
+  "PlainLSTM-H71": "configs/compact_reproduction/checkpoints/PlainLSTM_H71_seed2026.pt",
+  "PlainTCN64": "configs/compact_reproduction/checkpoints/PlainTCN64_seed2026.pt",
+  "IS-TCN64": "configs/compact_reproduction/checkpoints/IS_TCN64_seed2026.pt",
+  "PlainTCN69": "configs/compact_reproduction/checkpoints/PlainTCN69_seed2026.pt"
+}

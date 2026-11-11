@@ -1,0 +1,51 @@
+{
+  "protocol": "compact_reproduction_v1",
+  "default_dataset": "china",
+  "default_split": "validation",
+  "station_count": 8,
+  "samples_per_station": 32,
+  "selection": "First selected stations in fixed station_id order; earliest fully observed 15-task original index rows per station, ordered by decision_time/sample_id. No performance selection.",
+  "neural_execution": "load eight original seed2026 checkpoints; not a new formal result",
+  "train_budget": {
+    "epochs": 1,
+    "samples_per_station": 16,
+    "batch_size": 64,
+    "seed": 2026,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001
+  },
+  "bootstrap_draws": 200,
+  "bootstrap_seed": 2026,
+  "scenarios": [
+    {
+      "name": "all_channel_outage_24h",
+      "kind": "outage",
+      "outage_hours": 24
+    },
+    {
+      "name": "DO_selective_24h",
+      "kind": "selective",
+      "outage_hours": 24,
+      "affected_indicators": [
+        "dissolved_oxygen"
+      ]
+    },
+    {
+      "name": "DO_recovery_24h_plus8h",
+      "kind": "recovery",
+      "outage_hours": 24,
+      "recovery_hours": 8,
+      "affected_indicators": [
+        "dissolved_oxygen"
+      ]
+    }
+  ],
+  "notice": "Only compact 2022/2023 calculations; bundled 2024 TEST is never evaluated by this entry.",
+  "storage_budget": {
+    "target_bytes": 500000000,
+    "hard_limit_bytes": 1000000000,
+    "latest_author_instruction": "Around500MB is acceptable; do not exceed1GB",
+    "single_file_limit_bytes": 104857600,
+    "git_lfs_required": false
+  }
+}

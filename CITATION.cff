@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this repository with the exact commit used. Cite the associated study only after verifying its authors and public bibliographic record."
+type: software
+title: Water-Quality-Forecast-Reliability
+authors:
+  - name: "ZRJ123603 (repository account)"
+repository-code: "https://github.com/ZRJ123603/Water-Quality-Forecast-Reliability"
+abstract: "Reproducibility repository for evaluating water-quality forecast reliability under asynchronous monitoring, interrupted updates, and post-interruption recovery."
+keywords:
+  - water quality
+  - forecasting
+  - reliability
+  - asynchronous monitoring
+  - reproducibility

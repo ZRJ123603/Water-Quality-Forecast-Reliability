@@ -1,0 +1,64 @@
+{
+    "program": "Program32B",
+    "status": "PROTOCOL_FROZEN_PASS",
+    "created_time": "2026-09-10T19:28:18.632134",
+    "selection_source": "Program32A frozen station selection",
+    "selection_file_sha256": "e9bff69527206a3b0e285c4ae71161722860250a507b7ea98b428fadfbbb5d6b",
+    "n_selected_sites": 30,
+    "site_ids": [
+        "USGS-02055080",
+        "USGS-460939123201600",
+        "USGS-01548303",
+        "USGS-02301635",
+        "USGS-05446500",
+        "USGS-06889160",
+        "USGS-07380255",
+        "USGS-11455350",
+        "USGS-444728122450000",
+        "USGS-03254480",
+        "USGS-02110500",
+        "USGS-08062500",
+        "USGS-05082500",
+        "USGS-03431083",
+        "USGS-01649500",
+        "USGS-02336526",
+        "USGS-15015595",
+        "USGS-01191000",
+        "USGS-03512000",
+        "USGS-10133980",
+        "USGS-01463500",
+        "USGS-01608500",
+        "USGS-072632966",
+        "USGS-06894000",
+        "USGS-04168400",
+        "USGS-02423160",
+        "USGS-04213500",
+        "USGS-04024000",
+        "USGS-040851385",
+        "USGS-03374100"
+    ],
+    "time_window": {
+        "start": "2020-01-01",
+        "end": "2025-12-31"
+    },
+    "parameters": {
+        "00300": "dissolved_oxygen",
+        "00010": "water_temperature",
+        "00400": "pH",
+        "00095": "specific_conductance",
+        "63680": "turbidity"
+    },
+    "models": [
+        "CIS-GRU-D",
+        "GRU-D"
+    ],
+    "evaluation_mode": "frozen inference only",
+    "forbidden_operations": [
+        "training",
+        "refit",
+        "hyperparameter_tuning",
+        "station_selection_after_results",
+        "threshold_selection_after_results"
+    ],
+    "external_validation_claim": "cross-system external validation"
+}

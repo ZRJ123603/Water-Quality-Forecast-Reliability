@@ -1,0 +1,269 @@
+{
+  "protocol_name": "EMS-V2 Stage4C-2 USGS model and information-state protocol",
+  "version": "v1",
+  "status": "FROZEN_BEFORE_STAGE4C2_TENSOR_BUILD_AND_MODEL_FITTING",
+  "created_utc": "2026-10-22T02:48:34.870679+00:00",
+  "scientific_role": "Independent cross-network replication of nominal-vs-observation-stress ranking behavior; not a zero-shot transfer claim.",
+  "frozen_upstream": {
+    "stage4c_protocol": "configs/usgs/stage4c_usgs_external_replication/stage4c_usgs_external_replication_protocol_v1.json",
+    "stage4c_protocol_sha256": "6ddc65dabb60d4e8ab362bd4df90d8ac7e0eb3b51da8f42389f8f1f42bd574b4",
+    "stage4c1_manifest": "configs/run_records/stage4c_usgs_dataset/manifest_v1.json",
+    "stage4c1_manifest_sha256": "e444c74a812e4eccc0493eec7290774a78623a0479bf5a93595d2cd5d86ed1a4",
+    "grud_config": "configs/grud/grud_frozen_config.json",
+    "grud_config_sha256": "03d2c4a2c4daacb96ac2d42889e2aa156befa91ecd09002974e084512a870edc",
+    "cis_grud_protocol": "configs/cis/state_aware_grud_frozen_protocol.json",
+    "cis_grud_protocol_sha256": "a78882f17cb3c9034d7ace08cf26818593784bb4a6f68b144ad510fa85df8aa2",
+    "lstm_protocol": "configs/ems/01E_LSTM_IS_LSTM_PROTOCOL.json",
+    "lstm_protocol_sha256": "481079c36bdb3830e96d4e3710b4cd121ce483e85f1eb43eda1567fd4736dc1e"
+  },
+  "formal_cohort": {
+    "n_sites": 12,
+    "site_ids": [
+      "USGS-02336120",
+      "USGS-05082500",
+      "USGS-07061270",
+      "USGS-14206950",
+      "USGS-03431083",
+      "USGS-03254520",
+      "USGS-08181500",
+      "USGS-01400500",
+      "USGS-04231600",
+      "USGS-04024000",
+      "USGS-11447650",
+      "USGS-03067510"
+    ],
+    "post_hoc_site_removal": "PROHIBITED"
+  },
+  "data_contract": {
+    "variables": [
+      "water_temperature",
+      "specific_conductance",
+      "dissolved_oxygen",
+      "ph",
+      "turbidity"
+    ],
+    "target": "dissolved_oxygen",
+    "horizons_hours": [
+      4,
+      12,
+      24
+    ],
+    "history_steps": 12,
+    "decision_grid_hours": 4,
+    "history_span_hours": 44,
+    "train_windows": [
+      "2022Q1",
+      "2022Q2",
+      "2022Q3"
+    ],
+    "validation_windows": [
+      "2022Q4"
+    ],
+    "final_external_evaluation_windows": [
+      "2023Q1",
+      "2023Q2",
+      "2023Q3",
+      "2023Q4"
+    ],
+    "target_validity": "inherit Stage4C-1 target_valid; no post-hoc relabeling",
+    "final_evaluation_tuning": "PROHIBITED"
+  },
+  "train_only_scaling": {
+    "fit_scope": "TRAIN only, pooled across the 12 frozen sites",
+    "input_value_scaling": "per-variable mean/std from finite TRAIN decision-state values",
+    "target_scaling": "single dissolved-oxygen TRAIN mean/std shared across the 4/12/24 h outputs; the same target variable is predicted at all horizons",
+    "state_continuous_scaling": "TRAIN-only transform for observable continuous state channels. Binary channels remain 0/1. Structurally unobservable channels remain fixed neutral 0.",
+    "validation_or_2023_refit": "PROHIBITED"
+  },
+  "usgs_information_state_semantics": {
+    "per_indicator_features": [
+      "model_missing_mask_24h",
+      "stale_mask_24h",
+      "update_flag",
+      "new_observation_flag",
+      "revision_update_flag",
+      "observation_age_hours",
+      "information_delay_hours",
+      "time_since_last_valid_hours",
+      "consecutive_missing_steps"
+    ],
+    "per_indicator_input_dim": 9,
+    "definitions": {
+      "model_missing_mask_24h": "1 if no finite selected-series observation exists at or before decision time within the previous 24 h; else 0",
+      "stale_mask_24h": "1 if a finite prior value exists but its observation age is >24 h; else 0",
+      "update_flag": "1 if the selected-series source_time at the current 4-h decision is strictly newer than the source_time at the immediately preceding 4-h decision; else 0",
+      "new_observation_flag": "Equal to update_flag in USGS because the historical RDB does not expose separate revision-event availability timestamps",
+      "revision_update_flag": "STRUCTURALLY_UNOBSERVABLE_IN_USGS_RDB; fixed to neutral 0 for every step. This must not be interpreted as evidence that revisions never occurred.",
+      "observation_age_hours": "decision_time minus selected-series source_time in hours; NaN when no prior finite observation exists inside the frozen analysis window",
+      "information_delay_hours": "STRUCTURALLY_UNOBSERVABLE_IN_USGS_RDB because publication/availability time is not available; fixed to neutral 0. This is an unavailable-feature encoding, not an assumption of true zero publication delay.",
+      "time_since_last_valid_hours": "same elapsed time from decision_time to the most recent finite selected-series observation available inside the frozen window",
+      "consecutive_missing_steps": "number of consecutive 4-h decision steps up to and including the current step with update_flag=0; reset to 0 when update_flag=1"
+    },
+    "global_features": [
+      "core_valid_indicator_count",
+      "core_updated_indicator_count",
+      "hour_sin",
+      "hour_cos",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "global_definitions": {
+      "core_valid_indicator_count": "count of the 5 variables with model_missing_mask_24h=0 at the current step",
+      "core_updated_indicator_count": "sum of update_flag over the 5 variables",
+      "hour_sin_hour_cos": "UTC hour cyclic encoding",
+      "doy_sin_doy_cos": "UTC day-of-year cyclic encoding"
+    },
+    "structurally_unobservable_channels": [
+      "revision_update_flag",
+      "information_delay_hours"
+    ],
+    "cross_network_adaptation_statement": "The original 9-channel per-indicator layout is retained to preserve the inherited encoder architecture. Two channels that cannot be reconstructed from historical USGS RDB are fixed to a neutral constant and explicitly labelled unavailable; no synthetic revision or publication-delay information is invented.",
+    "future_information_allowed": false,
+    "interpolation_allowed": false
+  },
+  "base_value_semantics": {
+    "model_value_24h": "latest finite selected-series value at or before decision time if observation_age<=24 h; otherwise missing before model-specific filling/decay",
+    "plain_lstm_missing_mask": "model_missing_mask_24h",
+    "grud_X": "TRAIN-standardized observed value only where M=1",
+    "grud_M": "update_flag==1 AND current selected-series value finite",
+    "grud_Delta": "canonical GRU-D recurrence on the 4-h decision timeline, driven by M; Delta is not replaced by observation_age_hours",
+    "grud_X_last0": "most recent valid selected-series measurement before the sequence boundary when available; otherwise TRAIN pooled per-variable mean fallback"
+  },
+  "models": {
+    "GRU-D": {
+      "role": "primary baseline",
+      "input_size": 5,
+      "output_size": 3,
+      "hidden_size": 64,
+      "dropout": 0.1,
+      "batch_size": 256,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 20,
+      "patience": 4,
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ],
+      "loss": "pooled masked standardized MSE across 3 horizons"
+    },
+    "CIS-GRU-D": {
+      "role": "primary information-state model",
+      "base_input_size": 5,
+      "output_size": 3,
+      "hidden_size": 64,
+      "dropout": 0.1,
+      "per_indicator_encoder": "shared Linear(9,4)+GELU",
+      "indicator_count": 5,
+      "flattened_indicator_dim": 20,
+      "global_state_dim": 6,
+      "context_input_dim": 26,
+      "context_encoder": "Linear(26,16)+GELU+Dropout(0.1)",
+      "context_dim": 16,
+      "recurrent_input_components": [
+        "x_hat",
+        "M",
+        "state_context"
+      ],
+      "recurrent_input_dim": 26,
+      "state_directly_modulates_decay": false,
+      "state_directly_gates_x_hat": false,
+      "batch_size": 256,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 20,
+      "patience": 4,
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ],
+      "loss": "pooled masked standardized MSE across 3 horizons"
+    },
+    "PlainLSTM": {
+      "role": "secondary matched-backbone baseline",
+      "base_features": "5 model_value_24h + 5 model_missing_mask_24h + 4 time features",
+      "input_size": 14,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.0,
+      "output_size": 3,
+      "optimizer": "AdamW",
+      "batch_size": 512,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 12,
+      "patience": 3,
+      "gradient_clip_max_norm": 5.0,
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ],
+      "loss": "global masked standardized MSE across 3 horizons"
+    },
+    "IS-LSTM": {
+      "role": "secondary information-state model",
+      "base_input_size": 14,
+      "per_indicator_encoder": "shared Linear(9,4)+GELU",
+      "indicator_count": 5,
+      "flattened_indicator_dim": 20,
+      "global_state_dim": 6,
+      "context_input_dim": 26,
+      "context_encoder": "Linear(26,16)+GELU",
+      "context_dim": 16,
+      "lstm_input_size": 30,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.0,
+      "output_size": 3,
+      "optimizer": "AdamW",
+      "batch_size": 512,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 12,
+      "patience": 3,
+      "gradient_clip_max_norm": 5.0,
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ],
+      "loss": "global masked standardized MSE across 3 horizons"
+    }
+  },
+  "checkpoint_and_selection": {
+    "checkpoint_metric": "VALIDATION pooled masked standardized MSE",
+    "validation_split": "2022Q4 only",
+    "final_external_evaluation_for_checkpoint_selection": "PROHIBITED",
+    "seed_ensemble": "mean prediction across seeds 2026/2027/2028",
+    "report_each_seed": true
+  },
+  "stress_contract": {
+    "applied_after_nominal_training": true,
+    "model_refit_under_stress": false,
+    "outage_durations_hours": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      72
+    ],
+    "stress_definition": "At evaluation origin, suppress all observations whose source timestamps fall inside the pre-origin outage interval, then reconstruct the causal decision-state sequence from the remaining observation history. Water-quality truth/labels are not modified.",
+    "result_driven_duration_selection": "PROHIBITED"
+  },
+  "hard_guards": [
+    "No 2023 final-evaluation data used for scaling, hyperparameters, checkpoint selection or site filtering.",
+    "No site removal after predictive results.",
+    "No feature selection after training.",
+    "No synthetic revision events.",
+    "No invented publication/availability timestamps for USGS.",
+    "No post-hoc change to outage durations.",
+    "No model retraining separately for outage duration."
+  ]
+}

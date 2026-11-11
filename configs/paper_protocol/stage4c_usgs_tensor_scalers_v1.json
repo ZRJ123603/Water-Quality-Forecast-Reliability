@@ -1,0 +1,453 @@
+{
+  "program": "EMS-V2 Stage4C-2B",
+  "version": "v1",
+  "created_utc": "2026-10-22T03:17:00.834512+00:00",
+  "fit_split": "TRAIN",
+  "validation_refit_performed": false,
+  "final_external_evaluation_refit_performed": false,
+  "sample_std_ddof": 1,
+  "constant_std_guard": 1.0,
+  "scaled_missing_fill_value": 0.0,
+  "grud_input_scaler": {
+    "water_temperature": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "fit_population": "valid_4h_update_events_M1",
+      "mean": 13.738141470180306,
+      "std": 9.692383891261553,
+      "constant_guard": false,
+      "n_train": 1442
+    },
+    "specific_conductance": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "fit_population": "valid_4h_update_events_M1",
+      "mean": 388.0212314225053,
+      "std": 361.5807553070234,
+      "constant_guard": false,
+      "n_train": 1413
+    },
+    "dissolved_oxygen": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "fit_population": "valid_4h_update_events_M1",
+      "mean": 9.945492371705964,
+      "std": 2.429393749595416,
+      "constant_guard": false,
+      "n_train": 1442
+    },
+    "ph": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "fit_population": "valid_4h_update_events_M1",
+      "mean": 7.702565880721219,
+      "std": 0.4024909482056225,
+      "constant_guard": false,
+      "n_train": 1442
+    },
+    "turbidity": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "fit_population": "valid_4h_update_events_M1",
+      "mean": 23.60273492286115,
+      "std": 42.980885178885764,
+      "constant_guard": false,
+      "n_train": 1426
+    }
+  },
+  "lstm_model_value_24h_scaler": {
+    "water_temperature": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "fit_population": "finite_model_value_24h_state_rows",
+      "mean": 13.748679756262696,
+      "std": 9.708501775485765,
+      "constant_guard": false,
+      "n_train": 1477
+    },
+    "specific_conductance": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "fit_population": "finite_model_value_24h_state_rows",
+      "mean": 388.14295580110496,
+      "std": 361.5944145988339,
+      "constant_guard": false,
+      "n_train": 1448
+    },
+    "dissolved_oxygen": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "fit_population": "finite_model_value_24h_state_rows",
+      "mean": 9.954163845633039,
+      "std": 2.4240281616953165,
+      "constant_guard": false,
+      "n_train": 1477
+    },
+    "ph": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "fit_population": "finite_model_value_24h_state_rows",
+      "mean": 7.704197698036561,
+      "std": 0.4041736645711948,
+      "constant_guard": false,
+      "n_train": 1477
+    },
+    "turbidity": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "fit_population": "finite_model_value_24h_state_rows",
+      "mean": 23.755365686944632,
+      "std": 43.095779780270846,
+      "constant_guard": false,
+      "n_train": 1463
+    }
+  },
+  "information_state_scalers": {
+    "water_temperature__model_missing_mask_24h": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "water_temperature__stale_mask_24h": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "water_temperature__update_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "water_temperature__new_observation_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "water_temperature__revision_update_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "water_temperature__observation_age_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.0013641862021274642,
+      "std": 0.028182914005085543,
+      "constant_guard": false,
+      "n_train": 1477,
+      "scaled_missing_fill_value": 0.0
+    },
+    "water_temperature__information_delay_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.0,
+      "std": 1.0,
+      "constant_guard": true,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "water_temperature__time_since_last_valid_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.0013641862021274642,
+      "std": 0.028182914005085543,
+      "constant_guard": false,
+      "n_train": 1477,
+      "scaled_missing_fill_value": 0.0
+    },
+    "water_temperature__consecutive_missing_steps": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.07935174990855906,
+      "std": 0.4365883666104962,
+      "constant_guard": false,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "specific_conductance__model_missing_mask_24h": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "specific_conductance__stale_mask_24h": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "specific_conductance__update_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "specific_conductance__new_observation_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "specific_conductance__revision_update_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "specific_conductance__observation_age_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.0028449020716672766,
+      "std": 0.05266031322274621,
+      "constant_guard": false,
+      "n_train": 1448,
+      "scaled_missing_fill_value": 0.0
+    },
+    "specific_conductance__information_delay_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.0,
+      "std": 1.0,
+      "constant_guard": true,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "specific_conductance__time_since_last_valid_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.0028449020716672766,
+      "std": 0.05266031322274621,
+      "constant_guard": false,
+      "n_train": 1448,
+      "scaled_missing_fill_value": 0.0
+    },
+    "specific_conductance__consecutive_missing_steps": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.12872889035090704,
+      "std": 0.5631791137307058,
+      "constant_guard": false,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "dissolved_oxygen__model_missing_mask_24h": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "dissolved_oxygen__stale_mask_24h": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "dissolved_oxygen__update_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "dissolved_oxygen__new_observation_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "dissolved_oxygen__revision_update_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "dissolved_oxygen__observation_age_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.002736783047449619,
+      "std": 0.03668188979152968,
+      "constant_guard": false,
+      "n_train": 1477,
+      "scaled_missing_fill_value": 0.0
+    },
+    "dissolved_oxygen__information_delay_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.0,
+      "std": 1.0,
+      "constant_guard": true,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "dissolved_oxygen__time_since_last_valid_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.002736783047449619,
+      "std": 0.03668188979152968,
+      "constant_guard": false,
+      "n_train": 1477,
+      "scaled_missing_fill_value": 0.0
+    },
+    "dissolved_oxygen__consecutive_missing_steps": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.07935174990855906,
+      "std": 0.4365883666104962,
+      "constant_guard": false,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "ph__model_missing_mask_24h": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "ph__stale_mask_24h": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "ph__update_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "ph__new_observation_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "ph__revision_update_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "ph__observation_age_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.002212366952632114,
+      "std": 0.04306425844982216,
+      "constant_guard": false,
+      "n_train": 1477,
+      "scaled_missing_fill_value": 0.0
+    },
+    "ph__information_delay_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.0,
+      "std": 1.0,
+      "constant_guard": true,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "ph__time_since_last_valid_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.002212366952632114,
+      "std": 0.04306425844982216,
+      "constant_guard": false,
+      "n_train": 1477,
+      "scaled_missing_fill_value": 0.0
+    },
+    "ph__consecutive_missing_steps": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.07935174990855906,
+      "std": 0.4365883666104962,
+      "constant_guard": false,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "turbidity__model_missing_mask_24h": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "turbidity__stale_mask_24h": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "turbidity__update_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "turbidity__new_observation_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "turbidity__revision_update_flag": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "turbidity__observation_age_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.012482877420119038,
+      "std": 0.15456657738719168,
+      "constant_guard": false,
+      "n_train": 1463,
+      "scaled_missing_fill_value": 0.0
+    },
+    "turbidity__information_delay_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.0,
+      "std": 1.0,
+      "constant_guard": true,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "turbidity__time_since_last_valid_hours": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.012482877420119038,
+      "std": 0.15456657738719168,
+      "constant_guard": false,
+      "n_train": 1463,
+      "scaled_missing_fill_value": 0.0
+    },
+    "turbidity__consecutive_missing_steps": {
+      "transform": "log1p_standard",
+      "fit_split": "TRAIN",
+      "mean": 0.0987205103218929,
+      "std": 0.4754971665019704,
+      "constant_guard": false,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "core_valid_indicator_count": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "mean": 4.855820105820106,
+      "std": 0.765991561862787,
+      "constant_guard": false,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "core_updated_indicator_count": {
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "mean": 4.738756613756614,
+      "std": 1.0581406911774638,
+      "constant_guard": false,
+      "n_train": 1512,
+      "scaled_missing_fill_value": 0.0
+    },
+    "hour_sin": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "hour_cos": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "doy_sin": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    },
+    "doy_cos": {
+      "transform": "passthrough",
+      "fit_split": "NONE"
+    }
+  },
+  "do_label_scalers_by_horizon": {
+    "4": {
+      "target": "dissolved_oxygen",
+      "horizon_hours": 4,
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "mean": 9.938221381267738,
+      "std": 2.4004844555627662,
+      "constant_guard": false,
+      "n_train": 1057
+    },
+    "12": {
+      "target": "dissolved_oxygen",
+      "horizon_hours": 12,
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "mean": 9.922492401215806,
+      "std": 2.402403434133771,
+      "constant_guard": false,
+      "n_train": 987
+    },
+    "24": {
+      "target": "dissolved_oxygen",
+      "horizon_hours": 24,
+      "transform": "standard",
+      "fit_split": "TRAIN",
+      "mean": 9.9281179138322,
+      "std": 2.4000810324328627,
+      "constant_guard": false,
+      "n_train": 882
+    }
+  }
+}

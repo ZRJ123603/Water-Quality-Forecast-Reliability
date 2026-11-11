@@ -1,0 +1,64 @@
+{
+  "program": "17_run_robustness_tests_v1_3.py",
+  "version": "program17_v1.3_phase17B_2026-08-11",
+  "frozen_at": "2026-08-11T02:56:23",
+  "plan_sha256": "d0635c6e005b201faa75c39e3595fdd3160dee425765741aa86a58237a70ced9",
+  "v12_script_sha256": "ceb803c1d542cd9c409414a281073f749a86b28ca20e9867fc9a27836d3c80e2",
+  "v12_validation_sha256": "dbd4f5bc4796ada4c642c747522c61861a65a2f3477a5c60d7205371c42a030c",
+  "upstream_hashes": {
+    "scaler": "5ec3503cd0a1f6c2248fceac0097c86003cec03ec4c55ded221acc05cb956166",
+    "test_index": "d1b9eb970f3c27b380819be606306a36ab6e36aaa03667e9abadf7684a2094f4",
+    "program12_predictions": "1950ba6009b8dd545b1afb5d37730f9f51e89abc94142049eca861afe00c853f",
+    "main_frozen_config": "ede4d0c8a4f85d55938400e287015bcd1f370d8660f7666f826ddf91348be3d0"
+  },
+  "protocol": {
+    "causal_warmup_steps": 6,
+    "stress_levels": [
+      [
+        0.0,
+        0
+      ],
+      [
+        0.1,
+        1701
+      ],
+      [
+        0.1,
+        1702
+      ],
+      [
+        0.1,
+        1703
+      ],
+      [
+        0.2,
+        1701
+      ],
+      [
+        0.2,
+        1702
+      ],
+      [
+        0.2,
+        1703
+      ],
+      [
+        0.3,
+        1701
+      ],
+      [
+        0.3,
+        1702
+      ],
+      [
+        0.3,
+        1703
+      ]
+    ],
+    "model_refit": false,
+    "scaler_refit": false,
+    "labels_modified": false,
+    "post_test_diagnostic": true,
+    "v12_outputs_preserved": true
+  }
+}

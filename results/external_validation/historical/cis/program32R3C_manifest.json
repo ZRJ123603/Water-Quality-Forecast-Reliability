@@ -1,0 +1,64 @@
+{
+  "program": "32R3C_run_frozen_cis_grud_usgs_external.py",
+  "version": "program32R3C_v1.0_2026-09-13",
+  "created_at": "2026-09-13T14:43:34",
+  "scientific_role": "FROZEN_CROSS_SYSTEM_EXTERNAL_CIS_GRUD_EVALUATION",
+  "primary_comparison": "CIS-GRU-D ensemble versus frozen GRU-D ensemble",
+  "secondary_reference": "Persistence on strict persistence-evaluable paired cohort",
+  "cohort": {
+    "all_external_samples": 265304,
+    "stations": 22,
+    "persistence_paired_samples": 265302,
+    "persistence_unavailable_samples": 2
+  },
+  "CIS_contract": {
+    "history_steps": 12,
+    "history_interval_hours": 4,
+    "history_span_hours": 44,
+    "base_input_dim": 9,
+    "state_dim": 87,
+    "output_dim": 15,
+    "DO_task_indices": [
+      0,
+      1,
+      2
+    ],
+    "seeds": [
+      2026,
+      2027,
+      2028
+    ],
+    "trainable_parameters": 21561
+  },
+  "frozen_guards": {
+    "training": false,
+    "refit": false,
+    "tuning": false,
+    "adapter_change": false,
+    "station_reselection": false,
+    "sample_reselection": false,
+    "USGS_CIS_result_seen_before_R3A_contract_freeze": false,
+    "USGS_CIS_result_seen_before_R3B_tensor_validation": false
+  },
+  "statistical_inference": {
+    "unit": "station",
+    "method": "station-cluster bootstrap",
+    "bootstrap_reps": 5000,
+    "primary_difference": "station-level NRMSE(CIS-GRU-D) - NRMSE(GRU-D)",
+    "macro_definition": "mean of 4h, 12h, 24h station-level NRMSE differences within station, then station bootstrap"
+  },
+  "asset_hashes": {
+    "program32R1_manifest_sha256": "fb68968a866d43eb6e9e8c8d2018cdee8f3b69387b7c676ac0f68867f92f795b",
+    "program32R2_manifest_sha256": "65cce6ff8b13d5de5710219ffc5eb2aa669854734fb79cf46011b4cf4185a7bc",
+    "program32R3A_protocol_sha256": "9aa13ce940d6b96625290f23c1b0382ea0b8872e37f24b420f030c7d05048986",
+    "program32R3B_manifest_sha256": "045515592f48565314067c0793040038b33f6a560340dd8e2175628636fcaa44",
+    "program23_protocol_sha256": "a78882f17cb3c9034d7ace08cf26818593784bb4a6f68b144ad510fa85df8aa2",
+    "cis_seed2026_checkpoint_sha256": "96325dffbf35b1d8b3bb1079d110207b073c2f924842e2126a5674869b7bf4d1",
+    "cis_seed2027_checkpoint_sha256": "34396f76f689dd522a63ebf1d31f45768ac91d3b923af430f9a52723d737a7a2",
+    "cis_seed2028_checkpoint_sha256": "4236ace2b5483b1ecc1a12376835a9eeb49613013d5e5a348a91a2c3e2865e5a"
+  },
+  "predictions": "results/external_validation/historical/cis/program32R3C_usgs_cis_grud_predictions.parquet",
+  "metrics": "results/external_validation/historical/cis/program32R3C_usgs_cis_grud_metrics.xlsx",
+  "hard_validation_pass": true,
+  "next_stage": "SCIENTIFIC_INTERPRETATION_AND_MANUSCRIPT_INTEGRATION"
+}

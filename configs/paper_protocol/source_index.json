@@ -1,0 +1,506 @@
+[
+  {
+    "name": "01a_ems_v2_matched_cohort_audit.py",
+    "original_logical_path": "A RE/python/EMS_V2/01a_ems_v2_matched_cohort_audit.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "23c1bd31331508d9a6b07cd5aa901782b79f38e12aaac1c64c2f79310df2177b"
+  },
+  {
+    "name": "01b_build_full_validation_grud_tensors.py",
+    "original_logical_path": "A RE/python/EMS_V2/01b_build_full_validation_grud_tensors.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "e9315f6928a6295e86e6f7de6abefd0fb98194f07bab031311eaf355e152f674"
+  },
+  {
+    "name": "01c_build_full_validation_cis_state_tensors.py",
+    "original_logical_path": "A RE/python/EMS_V2/01c_build_full_validation_cis_state_tensors.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "c71546d843619926be7acc56db042a72783b9876334cca60fe37724e8d1b1431"
+  },
+  {
+    "name": "01d_replay_grud_cis_full_validation.py",
+    "original_logical_path": "A RE/python/EMS_V2/01d_replay_grud_cis_full_validation.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [
+      "21F_train_grud_formal_3seeds.py",
+      "23C_train_cis_grud_3seeds.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "38e469adcb52f62be789993f2d3d5b7a9ec14df3b36463994d550588aad87f09"
+  },
+  {
+    "name": "01e1_build_matched_lstm_is_lstm_tensors.py",
+    "original_logical_path": "A RE/python/EMS_V2/01e1_build_matched_lstm_is_lstm_tensors.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "d529dacbdd9227ffcfd5b5235d671c977367a1fe0e925a0c64c4a78075f3646d"
+  },
+  {
+    "name": "01e2_train_is_lstm_capacity_control_v1_1_seedfix.py",
+    "original_logical_path": "A RE/python/EMS_V2/01e2_train_is_lstm_capacity_control_v1_1_seedfix.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "0a31424da8b8bbae1b235e1b99e55f61aa2a86ffdbdba25cfcc583bd85b69521"
+  },
+  {
+    "name": "01e3_replay_lstm_family_full_validation.py",
+    "original_logical_path": "A RE/python/EMS_V2/01e3_replay_lstm_family_full_validation.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "77f64bab4c885950f32021ad13621cb2e5f358053b83a94348e0b43d3a30afd3"
+  },
+  {
+    "name": "01f1_train_tcn_family.py",
+    "original_logical_path": "A RE/python/EMS_V2/01f1_train_tcn_family.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "75f85261da0fa5fff3204cfb4efde0804ddc12f5922871b881d0302c38837322"
+  },
+  {
+    "name": "01f2_replay_tcn_family_full_validation.py",
+    "original_logical_path": "A RE/python/EMS_V2/01f2_replay_tcn_family_full_validation.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "e74c212a3c325b859f7081322811a7c38e1fa5b2dcb119a818ca12c2539b6b51"
+  },
+  {
+    "name": "02e_run_cross_arch_recovery.py",
+    "original_logical_path": "A RE/python/EMS_V2/02e_run_cross_arch_recovery.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [
+      "01e3_replay_lstm_family_full_validation.py",
+      "01f1_train_tcn_family.py",
+      "25B_run_frozen_contiguous_outage_evaluation.py",
+      "29C2_validate_partial_operator_equivalence.py",
+      "29C_run_partial_channel_outage.py",
+      "30C1_validate_recovery_operator_equivalence.py",
+      "30C2_run_recovery_from_outage.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "225250131910fe3371aba3602e17491b7af89362b6269803eab2df84decbf670"
+  },
+  {
+    "name": "02f_run_stage2_primary_inference.py",
+    "original_logical_path": "A RE/python/EMS_V2/02f_run_stage2_primary_inference.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "c7a57dce3b2e7324c50a4ef3e88ec7226406b8927406bdd899558dd6df434681"
+  },
+  {
+    "name": "02g_run_cross_arch_natural_information_state.py",
+    "original_logical_path": "A RE/python/EMS_V2/02g_run_cross_arch_natural_information_state.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [
+      "01e3_replay_lstm_family_full_validation.py",
+      "01f1_train_tcn_family.py",
+      "02e_run_cross_arch_recovery.py",
+      "25B_run_frozen_contiguous_outage_evaluation.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "a41aec6bb4bed68b86c01c10c007a6eb80826ab2670bdbd0fc3186eccbdb0935"
+  },
+  {
+    "name": "02h_run_natural_information_state_inference.py",
+    "original_logical_path": "A RE/python/EMS_V2/02h_run_natural_information_state_inference.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "a2b63afa0d47ea5866fdb6526a9b62de237739e51400d52e505231382cdb44ed"
+  },
+  {
+    "name": "04c1_build_usgs_decision_state_dataset.py",
+    "original_logical_path": "A RE/python/EMS_V2/04c1_build_usgs_decision_state_dataset.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "949adab0507bcee6642bb3c6741947f92a4d55a95fccd130c224d29d1e678923"
+  },
+  {
+    "name": "04c2b_build_usgs_matched_model_tensors_v1_0_1.py",
+    "original_logical_path": "A RE/python/EMS_V2/04c2b_build_usgs_matched_model_tensors_v1_0_1.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "842599798ad1c9f53329fc6066672f75badacf51a862f4a2606c6be784c944e5"
+  },
+  {
+    "name": "04c3_train_usgs_primary_pair.py",
+    "original_logical_path": "A RE/python/EMS_V2/04c3_train_usgs_primary_pair.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [
+      "21F_train_grud_formal_3seeds.py",
+      "23C_train_cis_grud_3seeds.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "ea473c77b28f97647dbb06121056fb75fa625064b7a3a92990b04ab6214e6299"
+  },
+  {
+    "name": "04c4_run_usgs_final_nominal_one_shot.py",
+    "original_logical_path": "A RE/python/EMS_V2/04c4_run_usgs_final_nominal_one_shot.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "61cc5c5341e9783c17089dd6ccecabbdb55424a8e4de0f125d87210800512054"
+  },
+  {
+    "name": "04c5_run_usgs_frozen_contiguous_outage.py",
+    "original_logical_path": "A RE/python/EMS_V2/04c5_run_usgs_frozen_contiguous_outage.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [
+      "04c2b_build_usgs_matched_model_tensors_v1_0_1.py",
+      "04c4_run_usgs_final_nominal_one_shot.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "b1f06bd78a591502c26aae957af02bdbd62d7ea95adc0ddeedb77cc9af4d5dc0"
+  },
+  {
+    "name": "04c6a_train_usgs_secondary_lstm_pair.py",
+    "original_logical_path": "A RE/python/EMS_V2/04c6a_train_usgs_secondary_lstm_pair.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "bcb9d153457f83a80fdfb1c9c9b2e87a515f7a3519f51d0457215020bf414584"
+  },
+  {
+    "name": "04c6b_run_usgs_secondary_lstm_final_nominal.py",
+    "original_logical_path": "A RE/python/EMS_V2/04c6b_run_usgs_secondary_lstm_final_nominal.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [
+      "04c6a_train_usgs_secondary_lstm_pair.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "472904c7f4fec676c01bce69d7139c987f0155e7d888b7278d648c1920d32043"
+  },
+  {
+    "name": "04c6c_run_usgs_secondary_lstm_frozen_contiguous_outage.py",
+    "original_logical_path": "A RE/python/EMS_V2/04c6c_run_usgs_secondary_lstm_frozen_contiguous_outage.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [
+      "04c2b_build_usgs_matched_model_tensors_v1_0_1.py",
+      "04c5_run_usgs_frozen_contiguous_outage.py",
+      "04c6a_train_usgs_secondary_lstm_pair.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "dafe4c5586cadd13eb98ec6bfc8a226238f84f46094cd53e9bdfcd0cb00fadde"
+  },
+  {
+    "name": "04d1_build_usgs_cross_backbone_reliability_summary.py",
+    "original_logical_path": "A RE/python/EMS_V2/04d1_build_usgs_cross_backbone_reliability_summary.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "df030ba659fa0434b7e7ccf318905df8dbde28d3a2d2977541336d5200f45ea7"
+  },
+  {
+    "name": "05_clean_water_quality_data.py",
+    "original_logical_path": "data/python/05_clean_water_quality_data.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "4d865a105ed867dc72baaea8940d25a42e656e2a3dc84fc3d6b18a15eb60f2fd"
+  },
+  {
+    "name": "06_build_observation_timeline.py",
+    "original_logical_path": "data/python/06_build_observation_timeline.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "f498b56bd1eac8ae7f212aa21f288bc18b80dc755e4a473b59a3403fae6d14e8"
+  },
+  {
+    "name": "07_align_asynchronous_data.py",
+    "original_logical_path": "data/python/07_align_asynchronous_data.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "721cff9018e00d4f022ea31568a1f5a3b879d2dd6ad05b5b8824bb3e18e738a8"
+  },
+  {
+    "name": "08_build_model_dataset.py",
+    "original_logical_path": "data/python/08_build_model_dataset.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "10b907d94d38d159634addbb471b29a70a359fa8ac222f354e92b5fe9c334f93"
+  },
+  {
+    "name": "09_split_and_scale_data.py",
+    "original_logical_path": "data/python/09_split_and_scale_data.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "a52c94bc00dd01c0cb9a669b4a0ee1a1b2c45867fd0917864dd234da497a138d"
+  },
+  {
+    "name": "10_train_baseline_models.py",
+    "original_logical_path": "data/python/10_train_baseline_models.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "79a8bc5d49e0ec2c11fa748f405a14b8ab9e30076f58c419f04b86318803dea0"
+  },
+  {
+    "name": "10_train_baseline_models_v1_1_2_A_RE_auditfix.py",
+    "original_logical_path": "A RE/python/10_train_baseline_models_v1_1_2_A_RE_auditfix.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [
+      "10_train_baseline_models.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "abfffda27c09cb26322887b8c755209c3491689d394572b5863e4300a5fed2b7"
+  },
+  {
+    "name": "11_train_main_forecast_model.py",
+    "original_logical_path": "data/python/11_train_main_forecast_model.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "e53365c556b0e791dd4778a1dfdcb9c1e5a0d324d55fd41254db3545c491c9e6"
+  },
+  {
+    "name": "12_evaluate_forecast_model.py",
+    "original_logical_path": "data/python/12_evaluate_forecast_model.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [
+      "10_train_baseline_models.py",
+      "11_train_main_forecast_model.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "29dd1a455eff6da7015b2512a5b564ce1718b271bb291a54429aa10d77d72e53"
+  },
+  {
+    "name": "17_run_block_outage_tests_v1_3.py",
+    "original_logical_path": "data/python/17_run_block_outage_tests_v1_3.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [
+      "17_run_robustness_tests_v1_3.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "4490c43cd1cf71bc7a6bdd506db6f40399532ed81e91b850f7a3d5ce2075098d"
+  },
+  {
+    "name": "17_run_robustness_tests_v1_2.py",
+    "original_logical_path": "data/python/17_run_robustness_tests_v1_2.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [
+      "09_split_and_scale_data.py",
+      "10_train_baseline_models.py",
+      "11_train_main_forecast_model.py",
+      "12_evaluate_forecast_model.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "21ae2bbac63e93bc7f0b29ed081a438b4da17455c7bec5d0f91508b365bc8b55"
+  },
+  {
+    "name": "17_run_robustness_tests_v1_3.py",
+    "original_logical_path": "data/python/17_run_robustness_tests_v1_3.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [
+      "17_run_robustness_tests_v1_2.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "113ae52a2747281419c27dd25c2a6c85b5d305b23659a2dd73910c34f5c8def3"
+  },
+  {
+    "name": "21E_build_grud_formal_tensors.py",
+    "original_logical_path": "data/python/21E_build_grud_formal_tensors.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "37ce9b58b8247036bf7ed35beb81a079cb33824984a394c7f75887557624e576"
+  },
+  {
+    "name": "21F_train_grud_formal_3seeds.py",
+    "original_logical_path": "data/python/21F_train_grud_formal_3seeds.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "725c6bcae3059b5a83829237583aeb00dd7c909b917915015ef3fd6fc9faa7d2"
+  },
+  {
+    "name": "23B_build_state_aware_grud_state_tensors.py",
+    "original_logical_path": "data/python/23B_build_state_aware_grud_state_tensors.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "ccdf5a94e27a1a924436b9ab5942e0962d762e686cef50d232bbb45a8e64569f"
+  },
+  {
+    "name": "23C_train_cis_grud_3seeds.py",
+    "original_logical_path": "data/python/23C_train_cis_grud_3seeds.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "8fdada7c269abcff76564535879c853d81c96b5daae3b563b793b98b4ecd9dbc"
+  },
+  {
+    "name": "23E_R_primary_cis_vs_grud_station_bootstrap.py",
+    "original_logical_path": "data/python/23E_R_primary_cis_vs_grud_station_bootstrap.py",
+    "phase1_evidence": "CONFIRMED_RESULT_SOURCE_CHAIN",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "372f5d7869c83afb0873cf6900505bc4aee23526c30b11ee890672fcea3218a5"
+  },
+  {
+    "name": "24B_compute_information_state_reliability_surface.py",
+    "original_logical_path": "data/python/24B_compute_information_state_reliability_surface.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "e0cb8e0eee9b87f662e4e76eac6bef59fe916606d40d5955307151dff9cb3642"
+  },
+  {
+    "name": "25B_run_frozen_contiguous_outage_evaluation.py",
+    "original_logical_path": "data/python/25B_run_frozen_contiguous_outage_evaluation.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [
+      "17_run_block_outage_tests_v1_3.py",
+      "17_run_robustness_tests_v1_3.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "eadc0c66d17c353bd5c13faf2c5b2e43a1477eeca6d21ee71f1f79775e81b926"
+  },
+  {
+    "name": "29C2_validate_partial_operator_equivalence.py",
+    "original_logical_path": "data/python/29C2_validate_partial_operator_equivalence.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [
+      "25B_run_frozen_contiguous_outage_evaluation.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "0f4a04f0aeb20fe01dc3cbdc31320f3c094f727fdb2878c638dc215dcab37e9e"
+  },
+  {
+    "name": "29C_run_partial_channel_outage.py",
+    "original_logical_path": "data/python/29C_run_partial_channel_outage.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [
+      "25B_run_frozen_contiguous_outage_evaluation.py",
+      "29C2_validate_partial_operator_equivalence.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "60645bd290333be3a276cb285fefe3d01af0a15375b53de6ecd7711ff89bb92b"
+  },
+  {
+    "name": "29D_closeout_partial_channel_outage_bootstrap.py",
+    "original_logical_path": "data/python/29D_closeout_partial_channel_outage_bootstrap.py",
+    "phase1_evidence": "CONFIRMED_RESULT_SOURCE_CHAIN",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "b9a2321b012d46441719e06510766d3fd4b9a8f4e78914ff1ab51fe52aec1638"
+  },
+  {
+    "name": "30C1_validate_recovery_operator_equivalence.py",
+    "original_logical_path": "data/python/30C1_validate_recovery_operator_equivalence.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [
+      "25B_run_frozen_contiguous_outage_evaluation.py",
+      "29C2_validate_partial_operator_equivalence.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "f0b8f278e047fb209a8d0e9db89d29137b4432a4e74b18df0f286ed8914e94b3"
+  },
+  {
+    "name": "30C2_run_recovery_from_outage.py",
+    "original_logical_path": "data/python/30C2_run_recovery_from_outage.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [
+      "25B_run_frozen_contiguous_outage_evaluation.py",
+      "30C1_validate_recovery_operator_equivalence.py"
+    ],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "33f4014aeb814a0213052d45bb2a3611b137a17b0ce942a3e767183c63155379"
+  },
+  {
+    "name": "30D_closeout_recovery_from_outage_bootstrap.py",
+    "original_logical_path": "data/python/30D_closeout_recovery_from_outage_bootstrap.py",
+    "phase1_evidence": "CONFIRMED_RESULT_SOURCE_CHAIN",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "39d1e8666d57f5ecbf35d91e17d8fb3cbc9dba45cc34767fcb6f8e88bf5c6c74"
+  },
+  {
+    "name": "32R1_build_usgs_program21_compatible_tensors.py",
+    "original_logical_path": "data/python/32R1_build_usgs_program21_compatible_tensors.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "dbb7bc0591f954288339db00edcc8f4335b4d9b0f2bb558b54aaed6ad896338e"
+  },
+  {
+    "name": "32R2_run_frozen_grud_usgs_external.py",
+    "original_logical_path": "data/python/32R2_run_frozen_grud_usgs_external.py",
+    "phase1_evidence": "SUPPORTED_DEPENDENCY_NOT_FULLY_VERIFIED",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "31b6d9ed5af5ffa05d353e44216268ca94f5d1dafba18eae9cd002bbea116822"
+  },
+  {
+    "name": "32R3A_freeze_usgs_cis_adapter_protocol.py",
+    "original_logical_path": "data/python/32R3A_freeze_usgs_cis_adapter_protocol.py",
+    "phase1_evidence": "CONFIRMED_RESULT_SOURCE_CHAIN",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "57a6a48678d406911677fef02b3a7d99c955e22c79ff760a17b498544cec3e5c"
+  },
+  {
+    "name": "32R3B_build_usgs_cis_state_tensor.py",
+    "original_logical_path": "data/python/32R3B_build_usgs_cis_state_tensor.py",
+    "phase1_evidence": "CONFIRMED_RESULT_SOURCE_CHAIN",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "9b62dfbde3dc1a7b872dc4061da3b2ab9b6e0602dd9601df5c1cb210950eb475"
+  },
+  {
+    "name": "32R3C_run_frozen_cis_grud_usgs_external.py",
+    "original_logical_path": "data/python/32R3C_run_frozen_cis_grud_usgs_external.py",
+    "phase1_evidence": "CONFIRMED_RESULT_SOURCE_CHAIN",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "d96a032f890409f9ac94aae6bedb867a0a21b386299141cfef7198f9de492a83"
+  },
+  {
+    "name": "32R4_finalize_external_evidence_audit.py",
+    "original_logical_path": "data/python/32R4_finalize_external_evidence_audit.py",
+    "phase1_evidence": "CONFIRMED_RESULT_SOURCE_CHAIN",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "396232c19528f9f6f2e0ca880a79bff17d6d335a5593abb6f46465ef1a4b6c9a"
+  },
+  {
+    "name": "W04_compute_nominal_station_bootstrap_v1.py",
+    "original_logical_path": "A RE/python/EMS_V2/W04_compute_nominal_station_bootstrap_v1.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "b193fba91957ba037ea041f043f2d3f459d406900e5a7fd648ea1ce2d0b56d82"
+  },
+  {
+    "name": "W04_compute_outage_station_bootstrap_v1.py",
+    "original_logical_path": "A RE/python/EMS_V2/W04_compute_outage_station_bootstrap_v1.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "9320c985d9cc6b8b6cbc8e618322f0d0812004317c321c6c14ee87e817da59ed"
+  },
+  {
+    "name": "W05_joint_27_contrasts_bootstrap_v1.py",
+    "original_logical_path": "A RE/python/EMS_V2/W05_joint_27_contrasts_bootstrap_v1.py",
+    "phase1_evidence": "CONFIRMED_V6_PROVENANCE",
+    "explicit_source_references": [],
+    "scientific_definition_AST_matches_phase1": true,
+    "package_sha256": "9f99813f697bd62d7ed3b8905d35d4656ac01269b4f001f9425a8a0b90a1c189"
+  }
+]

@@ -1,0 +1,134 @@
+{
+  "protocol_name": "EMS-V2 Stage4C-2 USGS model and information-state protocol",
+  "version": "v1.1",
+  "status": "FROZEN_IMPLEMENTATION_CLARIFICATION_BEFORE_TENSOR_BUILD_AND_MODEL_FITTING",
+  "created_utc": "2026-10-22T03:12:13.535851+00:00",
+  "parent_protocol": "configs/usgs/stage4c_usgs_model_information_state/stage4c2_usgs_model_information_state_protocol_v1.json",
+  "parent_protocol_sha256": "eff9426ebb58bc0215ddbb44c84874b3954abdde83e654960cdc734376b1d344",
+  "reason_for_v1_1": "Implementation-level clarification against the frozen Program09/21/23 source code. No predictive model has been fit and no FINAL_EXTERNAL_EVALUATION prediction has been generated.",
+  "scientific_scope_unchanged": true,
+  "formal_cohort_unchanged": true,
+  "split_unchanged": true,
+  "models_unchanged": true,
+  "outage_durations_unchanged": true,
+  "authoritative_source_hashes": {
+    "program09": {
+      "path": "src/09_split_and_scale_data.py",
+      "sha256": "72fccd9f58f495a911c7024293eccc31c413c1b5a4922b9b3cb887fe1d706314"
+    },
+    "program21A5": {
+      "path": "SOURCE_REFERENCE_NOT_BUNDLED/data/python/21A5_validate_grud_delta.py",
+      "sha256": "fe55d120c39353905d756e06f9c61bd65c3b74f6120eda845bb5f3f2561508b3"
+    },
+    "program21B2": {
+      "path": "SOURCE_REFERENCE_NOT_BUNDLED/data/python/21B2_add_grud_initial_last_observation.py",
+      "sha256": "4f169561540e18d141fb45ae88afe1d0d32e44c570dc62f1851b2b391bda7d60"
+    },
+    "program21E": {
+      "path": "src/21E_build_grud_formal_tensors.py",
+      "sha256": "6f6d934a37b3cd291c77e0c2b085a3be4502e703f56da48a499a7a327994186c"
+    },
+    "program23B": {
+      "path": "src/23B_build_state_aware_grud_state_tensors.py",
+      "sha256": "60d0273550016e94f707ef2a3f88f1a3c3076927a6e99e1f4adc93657b0a00ff"
+    }
+  },
+  "clarifications": {
+    "label_scaling": {
+      "supersedes_parent_text": "single dissolved-oxygen TRAIN mean/std shared across the 4/12/24 h outputs",
+      "frozen_v1_1_rule": "Fit three separate dissolved-oxygen TRAIN-only label scalers, one for each forecast horizon (4 h, 12 h, 24 h), using only eligible TRAIN labels for that horizon.",
+      "rationale": "Program09 fits label scalers separately for each target x horizon.",
+      "std_definition": "sample standard deviation (ddof=1), constant guard -> 1.0",
+      "validation_final_refit": false
+    },
+    "sample_universe": {
+      "rule": "One multitask sample per 4-h forecast origin for which the frozen 12-step history and the +4 h candidate target time are inside the same frozen 7-day window.",
+      "expected_samples": {
+        "TRAIN": 1080,
+        "VALIDATION": 360,
+        "FINAL_EXTERNAL_EVALUATION": 1440
+      },
+      "outputs_per_sample": [
+        "DO_4h",
+        "DO_12h",
+        "DO_24h"
+      ],
+      "later_horizon_outside_window": "Y_mask=0; never borrow a target from outside the frozen window",
+      "invalid_or_unavailable_target": "Y_mask=0",
+      "masked_Y_storage": "scaled Y is stored as 0.0 where Y_mask=0 for numerical safety; loss is controlled only by Y_mask"
+    },
+    "grud_input_scaling": {
+      "fit_split": "TRAIN only",
+      "fit_population": "finite USGS selected-series values at valid 4-h update events (M=1), pooled across the 12 frozen sites and TRAIN windows, separately by variable",
+      "transform": "z-score",
+      "std_definition": "sample standard deviation (ddof=1), constant guard -> 1.0",
+      "X_rule": "standardized raw value only where M=1; 0 otherwise",
+      "X_last0_rule": "most recent valid update strictly before sequence_start inside the same frozen 7-day causal segment; standardized with the GRU-D TRAIN scaler; TRAIN-mean fallback -> 0"
+    },
+    "grud_M": {
+      "usgs_rule": "M=1 iff source_time at the current 4-h decision is strictly newer than at the preceding 4-h decision and the selected value is finite. First decision in each frozen 7-day segment has update_flag=0 because no preceding in-segment decision exists.",
+      "source_missing_mask_equivalent": "USGS selected observations are filtered to finite values; therefore a valid update has source_missing_mask equivalent to 0."
+    },
+    "grud_Delta": {
+      "segment_rule": "Each frozen 7-day window is an independent causal segment because Stage4C-1 explicitly restricted decision states to the exact frozen windows.",
+      "delta_0": 0.0,
+      "recurrence": "For t>0, dt is elapsed hours since t-1. If M[t-1]==1, Delta[t]=dt; otherwise Delta[t]=Delta[t-1]+dt.",
+      "not_observation_age": true,
+      "not_information_delay": true
+    },
+    "lstm_base_value_scaling": {
+      "fit_split": "TRAIN only",
+      "fit_population": "finite model_value_24h state values, pooled across the 12 frozen sites and TRAIN state rows, separately by variable",
+      "transform": "z-score",
+      "scaled_missing_fill_value": 0.0,
+      "binary_missing_mask_scaled": false,
+      "cyclic_time_features_scaled": false
+    },
+    "information_state_scaling": {
+      "binary_passthrough": [
+        "model_missing_mask_24h",
+        "stale_mask_24h",
+        "update_flag",
+        "new_observation_flag",
+        "revision_update_flag"
+      ],
+      "log1p_then_train_zscore": [
+        "observation_age_hours",
+        "information_delay_hours",
+        "time_since_last_valid_hours",
+        "consecutive_missing_steps"
+      ],
+      "train_zscore_globals": [
+        "core_valid_indicator_count",
+        "core_updated_indicator_count"
+      ],
+      "cyclic_passthrough": [
+        "hour_sin",
+        "hour_cos",
+        "doy_sin",
+        "doy_cos"
+      ],
+      "scaled_missing_fill_value": 0.0,
+      "std_definition": "sample standard deviation (ddof=1), constant guard -> 1.0",
+      "revision_update_flag_usgs": "structurally unavailable in historical RDB; raw and scaled value fixed to 0",
+      "information_delay_hours_usgs": "structurally unavailable in historical RDB; raw value fixed to 0; constant-feature guard yields scaled value 0"
+    },
+    "final_external_evaluation_lock": {
+      "tensor_transform_allowed": true,
+      "scaler_fit_allowed": false,
+      "checkpoint_selection_allowed": false,
+      "hyperparameter_selection_allowed": false,
+      "site_filtering_allowed": false,
+      "performance_metric_computation_in_tensor_stage": false
+    }
+  },
+  "hard_guards": [
+    "Do not edit the v1 parent protocol in place.",
+    "No predictive model fitting before this v1.1 clarification is frozen.",
+    "No FINAL_EXTERNAL_EVALUATION statistic may enter any scaler.",
+    "No site/window/horizon may be removed because of predictive performance.",
+    "No change to the Stage4B 12-site cohort."
+  ],
+  "hard_validation_pass": true,
+  "next_stage": "Stage4C-2B matched tensor construction only; no predictive model fitting."
+}

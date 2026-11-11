@@ -1,0 +1,38 @@
+{
+  "program": "25A_R_freeze_exact_guard_evaluable_cohort.py",
+  "version": "program25A_R_v1.0_2026-08-13",
+  "frozen_at": "2026-08-13T18:17:07",
+  "scientific_role": "PRE_INFERENCE_METHOD_FEASIBILITY_AMENDMENT",
+  "reason": "The full Program12/21/23 common cohort does not guarantee the additional seven 4-h pre-window guard states required for a 72-h contiguous blackout. No Program25 stress performance result had been generated when this issue was discovered.",
+  "performance_used_to_define_amendment": false,
+  "labels_used_to_define_amendment": false,
+  "predictions_used_to_define_amendment": false,
+  "original_scope": {
+    "rows": 2730449,
+    "stations": 1724
+  },
+  "guard_requirement": {
+    "model_history_steps": 12,
+    "guard_steps": 7,
+    "extended_steps": 19,
+    "step_hours": 4,
+    "max_outage_hours": 72,
+    "eligibility_rule": "sample input_end must terminate a gap-free exact 4-h TEST-state run of at least 19 rows, guaranteeing state availability at input_end-72h, ..., input_end"
+  },
+  "amended_common_scope": {
+    "rows": 2723227,
+    "stations": 1723,
+    "retained_fraction": 0.9973550137724602,
+    "excluded_rows": 7222
+  },
+  "all_durations_use_same_amended_scope": true,
+  "duration_grid_changed": false,
+  "models_changed": false,
+  "thresholds_changed": false,
+  "boundary_rules_changed": false,
+  "guard_state_imputation_allowed": false,
+  "eligible_cohort": "data/cohort_definitions/china_guard/guard_evaluable_cohort/program25_exact72h_guard_evaluable_cohort.parquet",
+  "excluded_samples": "data/cohort_definitions/china_guard/guard_evaluable_cohort/program25_exact72h_guard_excluded_samples.parquet",
+  "hard_validation_pass": true,
+  "next_stage": "Run Program25B on this exact frozen guard-evaluable cohort for all 9 outage durations."
+}

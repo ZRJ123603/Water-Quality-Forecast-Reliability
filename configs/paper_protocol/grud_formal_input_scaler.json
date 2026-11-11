@@ -1,0 +1,53 @@
+{
+  "program": "21E",
+  "fit_scope": "all valid causal information arrivals in 2022 TRAIN-era state",
+  "validation_used": false,
+  "test_2024_used": false,
+  "features": {
+    "water_temperature": {
+      "mean": 17.386311488340077,
+      "std": 7.155082153530435,
+      "n_valid_arrivals": 1489632
+    },
+    "ph": {
+      "mean": 7.831190124007413,
+      "std": 0.5760156855694716,
+      "n_valid_arrivals": 1489349
+    },
+    "dissolved_oxygen": {
+      "mean": 8.884597199106961,
+      "std": 2.6459681883813793,
+      "n_valid_arrivals": 1488311
+    },
+    "conductivity": {
+      "mean": 809.7744710068998,
+      "std": 2565.607590242264,
+      "n_valid_arrivals": 1479749
+    },
+    "turbidity": {
+      "mean": 48.07309925878501,
+      "std": 186.296324604751,
+      "n_valid_arrivals": 1487288
+    },
+    "permanganate_index": {
+      "mean": 2.979715368119526,
+      "std": 2.1347953711299077,
+      "n_valid_arrivals": 1468423
+    },
+    "ammonia_nitrogen": {
+      "mean": 0.15360353250460262,
+      "std": 0.3455790018264923,
+      "n_valid_arrivals": 1478101
+    },
+    "total_phosphorus": {
+      "mean": 0.07049818458740284,
+      "std": 0.07811594342957243,
+      "n_valid_arrivals": 1464130
+    },
+    "total_nitrogen": {
+      "mean": 2.814236087794199,
+      "std": 2.7281702425750787,
+      "n_valid_arrivals": 1453400
+    }
+  }
+}

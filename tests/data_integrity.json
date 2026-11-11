@@ -1,0 +1,7 @@
+{
+  "revision_key_orphans": 0,
+  "outside-period_revision_rows_excluded": 32,
+  "reason": "Align event-time scope of the normalized and revision subsets; original scientific values not changed",
+  "revision_rows": 47428,
+  "source_float_precision_preserved": true
+}

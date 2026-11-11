@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "unit_tests": {
+    "tests_run": 5,
+    "failures": 0,
+    "errors": 0,
+    "successful": true,
+    "scope": "Real packaged China data, all model families, all three compact operators; no official TEST recalculation"
+  },
+  "decoded_parquet_files": 36,
+  "decoded_rows_total": 8794174,
+  "native_input_arrays_match_original_exactly": true,
+  "default_china_models": 11,
+  "default_samples": 256,
+  "default_stations": 8,
+  "tasks": 15,
+  "operators": [
+    "all-channel24h",
+    "selectiveDO24h",
+    "recovery24h+8h"
+  ],
+  "compact_inference": {
+    "contrasts": 12,
+    "station_resamples": 200,
+    "max_t": "PASS",
+    "BH_FDR": "PASS",
+    "official_27_contrasts_recomputed": false
+  },
+  "compact_training": {
+    "original_architectures": 8,
+    "real_TRAIN_rows": 32,
+    "epochs": 1,
+    "reload_check": "PASS",
+    "formal_training_reproduced": false
+  },
+  "independent_copy_test": "PASS",
+  "copied_input_hashes_match": true,
+  "metric_and_inference_csv_hashes_match": true,
+  "USGS_local_fixture": "PASS:60samples/46guarded",
+  "causal_source_checks": 1800,
+  "data_revision_key_orphans": 0,
+  "data_float_precision": "OriginalFloat64 retained",
+  "source_function_class_ASTs_preserved": 56,
+  "path_or_tested_credential_findings": [],
+  "LICENSE": "Pending author determination; no redistribution permission assigned",
+  "formal_full_paper_reproduction": "NOT_VERIFIED",
+  "frozen_2024_TEST_recalculated": false,
+  "independent_temporary_cleanup": "BLOCKED_BY_TOOL_POLICY;copy retained outside repository"
+}

@@ -1,0 +1,195 @@
+{
+  "program": "23A_freeze_state_aware_grud_protocol.py",
+  "version": "program23A_v1.0_2026-08-13",
+  "frozen_at": "2026-08-13T14:48:25",
+  "model_internal_name": "StateAwareGRUD",
+  "working_manuscript_name": "Causal Information-State GRU-D (CIS-GRU-D)",
+  "scientific_role": "POST_HOC_METHOD_DEVELOPMENT",
+  "independent_test_claim": false,
+  "upstream_2024_already_seen": true,
+  "2024_result_influenced_research_direction": true,
+  "2024_read_in_program23A": false,
+  "2024_used_for_training": false,
+  "2024_used_for_hyperparameter_search": false,
+  "2024_future_evaluation_status": "POST_HOC_ONLY_IF_2023_PROMOTION_GATE_PASSES",
+  "motivation": {
+    "grud_benchmark": "Program21F established a strong frozen GRU-D benchmark.",
+    "state_ablation": "Program22 showed StateTCN < ValueTCN on all 15 2023 VALIDATION tasks with only a small parameter increase.",
+    "design_principle": "Add causal monitoring-state context to GRU-D while preserving canonical GRU-D decay and avoiding the unvalidated Program11 reliability gate."
+  },
+  "data_contract": {
+    "train": "same frozen 600,000-sample 2022 TRAIN cohort as Program21F",
+    "validation": "same frozen 120,000-sample 2023 VALIDATION cohort as Program21F",
+    "history_steps": 12,
+    "history_interval_hours": 4,
+    "history_span_hours": 44,
+    "targets": [
+      "dissolved_oxygen",
+      "ammonia_nitrogen",
+      "total_phosphorus",
+      "permanganate_index",
+      "total_nitrogen"
+    ],
+    "horizons_hours": [
+      4,
+      12,
+      24
+    ],
+    "tasks": [
+      "dissolved_oxygen__4h",
+      "dissolved_oxygen__12h",
+      "dissolved_oxygen__24h",
+      "ammonia_nitrogen__4h",
+      "ammonia_nitrogen__12h",
+      "ammonia_nitrogen__24h",
+      "total_phosphorus__4h",
+      "total_phosphorus__12h",
+      "total_phosphorus__24h",
+      "permanganate_index__4h",
+      "permanganate_index__12h",
+      "permanganate_index__24h",
+      "total_nitrogen__4h",
+      "total_nitrogen__12h",
+      "total_nitrogen__24h"
+    ],
+    "label_scaler": "unchanged frozen TRAIN-only scaler",
+    "input_scaler": "GRU-D X uses Program21 TRAIN-only scaler; monitoring-state channels reuse Program09/11 TRAIN-only transforms"
+  },
+  "base_grud_inputs": {
+    "X": "standardized raw_causal_value only where M=1",
+    "M": "update_flag==1 AND source_missing_mask==0 AND raw_causal_value finite",
+    "Delta": "canonical GRU-D recurrence on continuous causal decision-time timeline",
+    "X_last0": "most recent valid causal measurement before the sequence boundary; TRAIN-mean fallback when unavailable"
+  },
+  "monitoring_state_inputs": {
+    "per_indicator_suffixes": [
+      "model_missing_mask_24h",
+      "stale_mask_24h",
+      "update_flag",
+      "new_observation_flag",
+      "revision_update_flag",
+      "observation_age_hours",
+      "information_delay_hours",
+      "time_since_last_valid_hours",
+      "consecutive_missing_steps"
+    ],
+    "per_indicator_input_dim": 9,
+    "indicator_count": 9,
+    "global_features": [
+      "core_valid_indicator_count",
+      "core_updated_indicator_count",
+      "hour_sin",
+      "hour_cos",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "model_value_24h_duplicated_in_state_branch": false,
+    "future_information_allowed": false,
+    "interpolation_allowed": false,
+    "future_revision_allowed": false
+  },
+  "architecture": {
+    "base": "canonical Program21F GRU-D",
+    "hidden_size": 64,
+    "output_size": 15,
+    "dropout": 0.1,
+    "state_indicator_encoder": {
+      "shared_across_9_indicators": true,
+      "input_dim": 9,
+      "output_dim": 4,
+      "layers": [
+        "Linear(9,4)",
+        "GELU"
+      ]
+    },
+    "state_context_encoder": {
+      "input_dim": 42,
+      "output_dim": 16,
+      "layers": [
+        "Linear(42,16)",
+        "GELU",
+        "Dropout(0.1)"
+      ]
+    },
+    "recurrent_input": {
+      "components": [
+        "x_hat",
+        "M",
+        "state_context"
+      ],
+      "dimension": 34
+    },
+    "gamma_x_driver": "Delta only; identical semantic role to Program21F",
+    "gamma_h_driver": "Delta only; identical semantic role to Program21F",
+    "state_directly_modulates_decay": false,
+    "state_directly_gates_x_hat": false,
+    "program11_reliability_gate_reused": false,
+    "head": "Linear(hidden_size, 15), identical output dimensionality"
+  },
+  "training_config": {
+    "single_configuration_only": true,
+    "hyperparameter_search": false,
+    "candidate_grid": false,
+    "hidden_size": 64,
+    "dropout": 0.1,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 20,
+    "patience": 4,
+    "seeds": [
+      2026,
+      2027,
+      2028
+    ],
+    "loss": "pooled masked standardized MSE",
+    "early_stopping_split": "2023 VALIDATION only"
+  },
+  "predeclared_2023_promotion_gate": {
+    "reference_model": "frozen Program21F GRU-D ensemble",
+    "reference_macro_scaled_rmse": 0.4368921955426534,
+    "minimum_relative_macro_scaled_rmse_improvement": 0.005,
+    "minimum_task_wins_out_of_15": 9,
+    "required": "BOTH macro improvement threshold and task-win threshold must pass.",
+    "if_pass": "Freeze 3-seed StateAwareGRUD; permit one-shot post-hoc 2024 evaluation with no model changes.",
+    "if_fail": "Stop StateAwareGRUD line; no 2024 inference; no architecture revision based on 2024; retain frozen GRU-D as main predictor."
+  },
+  "program22_evidence_snapshot": {
+    "value_tcn_macro_scaled_rmse": 0.4445935961931491,
+    "state_tcn_macro_scaled_rmse": 0.4399644293503167,
+    "state_wins_tasks": 15,
+    "tasks_total": 15,
+    "value_tcn_parameters": 118367,
+    "state_tcn_parameters": 119143,
+    "state_to_value_parameter_ratio": 1.0065558812844797,
+    "program22_frozen_version": "program22_v1.1_2026-08-13",
+    "program22_train_version": "program22_v1.2_2026-08-13",
+    "version_note": "Program22 freeze/train version identifiers differ because the v1.2 implementation fixed Program11 memmap metadata compatibility; the frozen candidate, budgets, seeds, feature semantics and loss are audited unchanged here."
+  },
+  "hard_guards": {
+    "no_2024_read_in_freeze": true,
+    "no_2024_training": true,
+    "no_2024_tuning": true,
+    "no_hyperparameter_grid": true,
+    "one_new_model_configuration_only": true,
+    "same_2022_2023_cohorts_as_program21": true,
+    "same_seed_policy_as_program21": true,
+    "same_base_grud_hidden_size": true,
+    "same_base_grud_training_hyperparameters": true,
+    "no_state_feature_selection_after_training": true,
+    "no_gate_search": true
+  },
+  "asset_hashes": {
+    "program21_frozen_config_sha256": "03d2c4a2c4daacb96ac2d42889e2aa156befa91ecd09002974e084512a870edc",
+    "program21_manifest_sha256": "dcf8331f8220b556f53f6591b3b5c29ddfa5c7f47de53f5c5e60155c927abb9a",
+    "program21_scaler_sha256": "489c1ec13cad504347ded7b724a8e7655fa2fc16a66fc1896109f3eb594856f7",
+    "program21F_metrics_sha256": "ab19cc31a5a03056cb616495a9acda734c0568731cb241cb7e8f9a13b39b6071",
+    "program21F_run_info_sha256": "757f1462baef02147a1c30293fb3dc4a0a22e57c402c9be7a6b71519a208686b",
+    "program22_metrics_sha256": "883989f8c4a4fb5e9e6c03eb10c048ff84717e1543f4653d67f19ee1d9b955df",
+    "program22_train_run_info_sha256": "257229c9318408563554da59d699a230e0727e047dc33c5c6b6cbe21c6de49d2",
+    "program22_frozen_protocol_sha256": "7cb8c55adad3c331f7899a14c0a323ad8c590284763dd0f1bec96fdf0fa525b5",
+    "program11_feature_config_sha256": "4b371d908a2ddb917ddc174e565df5d42eea59be05187db140dcb8ef37284d4d"
+  },
+  "protocol_validation_pass": true,
+  "next_stage": "Program23B build monitoring-state tensors aligned exactly to the frozen Program21F 600k TRAIN / 120k VALIDATION samples. No model training yet."
+}

@@ -1,0 +1,773 @@
+{
+  "default_china": {
+    "run": "runs/china_1793120822875237500",
+    "report": {
+      "dataset": "china",
+      "protocol": "compact reproduction, not formal national results",
+      "selected_models": [
+        "GRU-D",
+        "CIS-GRU-D",
+        "PlainLSTM64",
+        "IS-LSTM",
+        "PlainLSTM-H71",
+        "PlainTCN64",
+        "IS-TCN64",
+        "PlainTCN69",
+        "Ridge",
+        "SeasonalMean",
+        "Persistence"
+      ],
+      "test_2024_evaluated": false,
+      "paper_protocol_modified": false,
+      "stages": {
+        "input_reconstruction": "PASS: original Program08/09/21E/23B/25B functions on the included processed panel",
+        "frozen_checkpoints": [
+          {
+            "model": "GRU-D",
+            "seed": 2026,
+            "checkpoint": "configs/compact_reproduction/checkpoints/GRU_D_seed2026.pt",
+            "strict_load": true
+          },
+          {
+            "model": "CIS-GRU-D",
+            "seed": 2026,
+            "checkpoint": "configs/compact_reproduction/checkpoints/CIS_GRU_D_seed2026.pt",
+            "strict_load": true
+          },
+          {
+            "model": "PlainLSTM64",
+            "seed": 2026,
+            "checkpoint": "configs/compact_reproduction/checkpoints/PlainLSTM64_seed2026.pt",
+            "strict_load": true
+          },
+          {
+            "model": "IS-LSTM",
+            "seed": 2026,
+            "checkpoint": "configs/compact_reproduction/checkpoints/IS_LSTM_seed2026.pt",
+            "strict_load": true
+          },
+          {
+            "model": "PlainLSTM-H71",
+            "seed": 2026,
+            "checkpoint": "configs/compact_reproduction/checkpoints/PlainLSTM_H71_seed2026.pt",
+            "strict_load": true
+          },
+          {
+            "model": "PlainTCN64",
+            "seed": 2026,
+            "checkpoint": "configs/compact_reproduction/checkpoints/PlainTCN64_seed2026.pt",
+            "strict_load": true
+          },
+          {
+            "model": "IS-TCN64",
+            "seed": 2026,
+            "checkpoint": "configs/compact_reproduction/checkpoints/IS_TCN64_seed2026.pt",
+            "strict_load": true
+          },
+          {
+            "model": "PlainTCN69",
+            "seed": 2026,
+            "checkpoint": "configs/compact_reproduction/checkpoints/PlainTCN69_seed2026.pt",
+            "strict_load": true
+          }
+        ],
+        "zero_duration_input_equivalence": "PASS",
+        "perturbation_selective_recovery": "PASS: original all-channel, partial-channel and recovery operator functions",
+        "compact_station_inference": {
+          "status": "PASS",
+          "stations": 8,
+          "draws": 200,
+          "seed": 2026,
+          "contrasts": 12,
+          "max_t": "PASS",
+          "original_functions": [
+            "build_condition_arrays",
+            "point_and_boot_macro",
+            "contrast_summary",
+            "bh_adjust"
+          ],
+          "max_t_source": "Unmodified W05 assignment ASTs; inputs are compact contrasts, not the frozen official 27."
+        }
+      },
+      "samples": 256,
+      "stations": 8,
+      "tasks": 15,
+      "input_shapes": {
+        "X": [
+          256,
+          12,
+          9
+        ],
+        "M": [
+          256,
+          12,
+          9
+        ],
+        "Delta": [
+          256,
+          12,
+          9
+        ],
+        "X_last0": [
+          256,
+          9
+        ],
+        "Y": [
+          256,
+          15
+        ],
+        "Y_mask": [
+          256,
+          15
+        ],
+        "S": [
+          256,
+          12,
+          87
+        ],
+        "LSTM_base": [
+          256,
+          12,
+          22
+        ]
+      },
+      "models_passed": [
+        {
+          "name": "GRU-D",
+          "shape": [
+            256,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "CIS-GRU-D",
+          "shape": [
+            256,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "PlainLSTM64",
+          "shape": [
+            256,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "IS-LSTM",
+          "shape": [
+            256,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "PlainLSTM-H71",
+          "shape": [
+            256,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "PlainTCN64",
+          "shape": [
+            256,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "IS-TCN64",
+          "shape": [
+            256,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "PlainTCN69",
+          "shape": [
+            256,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "Ridge",
+          "shape": [
+            256,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "SeasonalMean",
+          "shape": [
+            256,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "Persistence",
+          "shape": [
+            256,
+            15
+          ],
+          "finite": true
+        }
+      ],
+      "success": true,
+      "output_files": [
+        "compact_station_bootstrap_joint_fdr.csv",
+        "compact_station_task_statistics.parquet",
+        "model_comparison.csv",
+        "model_task_metrics.csv",
+        "nominal_predictions.npz",
+        "operator_audits.json"
+      ]
+    }
+  },
+  "compact_training": {
+    "run": "runs/china_1793121162447930500",
+    "report": {
+      "dataset": "china",
+      "protocol": "compact reproduction, not formal national results",
+      "selected_models": [
+        "GRU-D",
+        "CIS-GRU-D",
+        "PlainLSTM64",
+        "IS-LSTM",
+        "PlainLSTM-H71",
+        "PlainTCN64",
+        "IS-TCN64",
+        "PlainTCN69",
+        "Ridge",
+        "SeasonalMean",
+        "Persistence"
+      ],
+      "test_2024_evaluated": false,
+      "paper_protocol_modified": false,
+      "stages": {
+        "input_reconstruction": "PASS: original Program08/09/21E/23B/25B functions on the included processed panel",
+        "compact_training": {
+          "status": "PASS",
+          "models": [
+            "GRU-D",
+            "CIS-GRU-D",
+            "PlainLSTM64",
+            "IS-LSTM",
+            "PlainLSTM-H71",
+            "PlainTCN64",
+            "IS-TCN64",
+            "PlainTCN69"
+          ],
+          "samples": 32,
+          "budget": {
+            "epochs": 1,
+            "samples_per_station": 16,
+            "batch_size": 64,
+            "seed": 2026,
+            "learning_rate": 0.001,
+            "weight_decay": 0.0001
+          },
+          "loss_source": "Original Program21F pooled masked MSE",
+          "formal_training_reproduced": false
+        },
+        "perturbation_selective_recovery": "NOT_RUN: explicitly disabled or no neural model selected",
+        "compact_station_inference": {
+          "status": "PASS",
+          "stations": 2,
+          "draws": 200,
+          "seed": 2026,
+          "contrasts": 3,
+          "max_t": "PASS",
+          "original_functions": [
+            "build_condition_arrays",
+            "point_and_boot_macro",
+            "contrast_summary",
+            "bh_adjust"
+          ],
+          "max_t_source": "Unmodified W05 assignment ASTs; inputs are compact contrasts, not the frozen official 27."
+        }
+      },
+      "samples": 8,
+      "stations": 2,
+      "tasks": 15,
+      "input_shapes": {
+        "X": [
+          8,
+          12,
+          9
+        ],
+        "M": [
+          8,
+          12,
+          9
+        ],
+        "Delta": [
+          8,
+          12,
+          9
+        ],
+        "X_last0": [
+          8,
+          9
+        ],
+        "Y": [
+          8,
+          15
+        ],
+        "Y_mask": [
+          8,
+          15
+        ],
+        "S": [
+          8,
+          12,
+          87
+        ],
+        "LSTM_base": [
+          8,
+          12,
+          22
+        ]
+      },
+      "models_passed": [
+        {
+          "name": "GRU-D",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "CIS-GRU-D",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "PlainLSTM64",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "IS-LSTM",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "PlainLSTM-H71",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "PlainTCN64",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "IS-TCN64",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "PlainTCN69",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "Ridge",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "SeasonalMean",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        },
+        {
+          "name": "Persistence",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        }
+      ],
+      "success": true,
+      "output_files": [
+        "CIS_GRU_D_compact_trained.pt",
+        "compact_station_bootstrap_joint_fdr.csv",
+        "compact_station_task_statistics.parquet",
+        "compact_training_log.csv",
+        "GRU_D_compact_trained.pt",
+        "IS_LSTM_compact_trained.pt",
+        "IS_TCN64_compact_trained.pt",
+        "model_comparison.csv",
+        "model_task_metrics.csv",
+        "nominal_predictions.npz",
+        "operator_audits.json",
+        "PlainLSTM64_compact_trained.pt",
+        "PlainLSTM_H71_compact_trained.pt",
+        "PlainTCN64_compact_trained.pt",
+        "PlainTCN69_compact_trained.pt"
+      ]
+    }
+  },
+  "compact_checkpoint_reload": {
+    "run": "runs/china_1793122586983761900",
+    "report": {
+      "dataset": "china",
+      "protocol": "compact reproduction, not formal national results",
+      "selected_models": [
+        "GRU-D"
+      ],
+      "test_2024_evaluated": false,
+      "paper_protocol_modified": false,
+      "stages": {
+        "input_reconstruction": "PASS: original Program08/09/21E/23B/25B functions on the included processed panel",
+        "frozen_checkpoints": [
+          {
+            "model": "GRU-D",
+            "seed": 2026,
+            "checkpoint": "runs/china_1793121162447930500/GRU_D_compact_trained.pt",
+            "strict_load": true,
+            "scope": "compact subset training, not formal checkpoint"
+          }
+        ],
+        "perturbation_selective_recovery": "NOT_RUN: explicitly disabled or no neural model selected",
+        "compact_station_inference": {
+          "status": "NOT_RUN",
+          "reason": "No complete base/information-state pair selected."
+        }
+      },
+      "samples": 8,
+      "stations": 2,
+      "tasks": 15,
+      "input_shapes": {
+        "X": [
+          8,
+          12,
+          9
+        ],
+        "M": [
+          8,
+          12,
+          9
+        ],
+        "Delta": [
+          8,
+          12,
+          9
+        ],
+        "X_last0": [
+          8,
+          9
+        ],
+        "Y": [
+          8,
+          15
+        ],
+        "Y_mask": [
+          8,
+          15
+        ],
+        "S": [
+          8,
+          12,
+          87
+        ],
+        "LSTM_base": [
+          8,
+          12,
+          22
+        ]
+      },
+      "models_passed": [
+        {
+          "name": "GRU-D",
+          "shape": [
+            8,
+            15
+          ],
+          "finite": true
+        }
+      ],
+      "success": true,
+      "output_files": [
+        "compact_station_task_statistics.parquet",
+        "model_comparison.csv",
+        "model_task_metrics.csv",
+        "nominal_predictions.npz",
+        "operator_audits.json"
+      ]
+    }
+  },
+  "usgs_local": {
+    "run": "runs/usgs_1793121162567298200",
+    "report": {
+      "success": true,
+      "dataset": "USGS local-replication validation subset",
+      "sites": [
+        "USGS-01400500",
+        "USGS-02336120"
+      ],
+      "samples": 60,
+      "guard_samples": 46,
+      "models": {
+        "GRU-D": [
+          60,
+          3
+        ],
+        "CIS-GRU-D": [
+          60,
+          3
+        ]
+      },
+      "original_state_tensor_builder_used": true,
+      "outage_hours": [
+        0,
+        8
+      ],
+      "historical_22_site_branch_executed": false,
+      "formal_final_evaluation_recomputed": false
+    }
+  },
+  "causal_time_check": {
+    "run": "runs/causality_1793121156742443900",
+    "report": {
+      "success": true,
+      "scope": "Original observation key/event_time/first_seen_time checks; not a full revision-stream replay",
+      "checks": [
+        {
+          "checked": 200,
+          "missing_key": 0,
+          "future_source": 0,
+          "indicator": "water_temperature"
+        },
+        {
+          "checked": 200,
+          "missing_key": 0,
+          "future_source": 0,
+          "indicator": "ph"
+        },
+        {
+          "checked": 200,
+          "missing_key": 0,
+          "future_source": 0,
+          "indicator": "dissolved_oxygen"
+        },
+        {
+          "checked": 200,
+          "missing_key": 0,
+          "future_source": 0,
+          "indicator": "conductivity"
+        },
+        {
+          "checked": 200,
+          "missing_key": 0,
+          "future_source": 0,
+          "indicator": "turbidity"
+        },
+        {
+          "checked": 200,
+          "missing_key": 0,
+          "future_source": 0,
+          "indicator": "permanganate_index"
+        },
+        {
+          "checked": 200,
+          "missing_key": 0,
+          "future_source": 0,
+          "indicator": "ammonia_nitrogen"
+        },
+        {
+          "checked": 200,
+          "missing_key": 0,
+          "future_source": 0,
+          "indicator": "total_phosphorus"
+        },
+        {
+          "checked": 200,
+          "missing_key": 0,
+          "future_source": 0,
+          "indicator": "total_nitrogen"
+        }
+      ]
+    }
+  },
+  "independent_directory": {
+    "status": "PASS",
+    "copied_runtime_reference_files": 261,
+    "copied_bytes": 455702106,
+    "copy_sha256_match": true,
+    "location": "Independent temporary directory outside the original project; currently retained",
+    "command": "python scripts/core_experiments/run_core_reproduction.py",
+    "working_directory": "Outside the cloned repository",
+    "external_asset_root_available": false,
+    "original_project_python_opens_denied": true,
+    "scope_note": "Python audit-hook plus physical-copy test; not an OS sandbox guarantee",
+    "runtime_seconds": 15.259,
+    "samples": 256,
+    "stations": 8,
+    "tasks": 15,
+    "models_passed": [
+      {
+        "name": "GRU-D",
+        "shape": [
+          256,
+          15
+        ],
+        "finite": true
+      },
+      {
+        "name": "CIS-GRU-D",
+        "shape": [
+          256,
+          15
+        ],
+        "finite": true
+      },
+      {
+        "name": "PlainLSTM64",
+        "shape": [
+          256,
+          15
+        ],
+        "finite": true
+      },
+      {
+        "name": "IS-LSTM",
+        "shape": [
+          256,
+          15
+        ],
+        "finite": true
+      },
+      {
+        "name": "PlainLSTM-H71",
+        "shape": [
+          256,
+          15
+        ],
+        "finite": true
+      },
+      {
+        "name": "PlainTCN64",
+        "shape": [
+          256,
+          15
+        ],
+        "finite": true
+      },
+      {
+        "name": "IS-TCN64",
+        "shape": [
+          256,
+          15
+        ],
+        "finite": true
+      },
+      {
+        "name": "PlainTCN69",
+        "shape": [
+          256,
+          15
+        ],
+        "finite": true
+      },
+      {
+        "name": "Ridge",
+        "shape": [
+          256,
+          15
+        ],
+        "finite": true
+      },
+      {
+        "name": "SeasonalMean",
+        "shape": [
+          256,
+          15
+        ],
+        "finite": true
+      },
+      {
+        "name": "Persistence",
+        "shape": [
+          256,
+          15
+        ],
+        "finite": true
+      }
+    ],
+    "test_2024_evaluated": false,
+    "inference": {
+      "status": "PASS",
+      "stations": 8,
+      "draws": 200,
+      "seed": 2026,
+      "contrasts": 12,
+      "max_t": "PASS",
+      "original_functions": [
+        "build_condition_arrays",
+        "point_and_boot_macro",
+        "contrast_summary",
+        "bh_adjust"
+      ],
+      "max_t_source": "Unmodified W05 assignment ASTs; inputs are compact contrasts, not the frozen official 27."
+    },
+    "comparison_with_original_run": {
+      "model_task_metrics.csv": {
+        "numeric_match": true,
+        "byte_hash_match": true,
+        "rows": 435
+      },
+      "model_comparison.csv": {
+        "numeric_match": true,
+        "byte_hash_match": true,
+        "rows": 29
+      },
+      "compact_station_bootstrap_joint_fdr.csv": {
+        "numeric_match": true,
+        "byte_hash_match": true,
+        "rows": 12
+      }
+    },
+    "temporary_copy_removed": false,
+    "cleanup_status": "Deletion rejected by execution-tool policy: blocked by policy. Generated caches preserved alongside the owned test copy."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "rule": "use decision-time target current 24h-fresh physical value; if unavailable use target-horizon TRAIN-budget label mean",
+  "targets": [
+    "dissolved_oxygen",
+    "ammonia_nitrogen",
+    "total_phosphorus",
+    "permanganate_index",
+    "total_nitrogen"
+  ],
+  "horizons": [
+    4,
+    12,
+    24
+  ]
+}

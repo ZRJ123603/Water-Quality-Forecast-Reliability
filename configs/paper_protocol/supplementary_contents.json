@@ -1,0 +1,886 @@
+[
+  {
+    "file": "Supplementary_Data_S01.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 3,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 6,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 8,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S02.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 4,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 6,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 9,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 6,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S03.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 3,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 76,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_A",
+        "rows_including_header": 76,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 76,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_B",
+        "rows_including_header": 76,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S04.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 8,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 55,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_A",
+        "rows_including_header": 55,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 28,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_B",
+        "rows_including_header": 28,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 811,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_C",
+        "rows_including_header": 811,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "D",
+        "rows_including_header": 19,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_D",
+        "rows_including_header": 19,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "E",
+        "rows_including_header": 37,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_E",
+        "rows_including_header": 37,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "F",
+        "rows_including_header": 33,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_F",
+        "rows_including_header": 33,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "G",
+        "rows_including_header": 28,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_G",
+        "rows_including_header": 28,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S05.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 8,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 13,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_B",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_C",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "D",
+        "rows_including_header": 325,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_D",
+        "rows_including_header": 325,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "E",
+        "rows_including_header": 109,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_E",
+        "rows_including_header": 109,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "F",
+        "rows_including_header": 109,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_F",
+        "rows_including_header": 109,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "G",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_G",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S06.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 12,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 433,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_A",
+        "rows_including_header": 433,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 433,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_B",
+        "rows_including_header": 433,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 145,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_C",
+        "rows_including_header": 145,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "D",
+        "rows_including_header": 145,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_D",
+        "rows_including_header": 145,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "E",
+        "rows_including_header": 145,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_E",
+        "rows_including_header": 145,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "F",
+        "rows_including_header": 145,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_F",
+        "rows_including_header": 145,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "G",
+        "rows_including_header": 145,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_G",
+        "rows_including_header": 145,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "H",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_H",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "I",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_I",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "J",
+        "rows_including_header": 37,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_J",
+        "rows_including_header": 37,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "K",
+        "rows_including_header": 217,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_K",
+        "rows_including_header": 217,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_K_2",
+        "rows_including_header": 109,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S07.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 11,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 166,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_A",
+        "rows_including_header": 166,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 166,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_B",
+        "rows_including_header": 166,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 16,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_C",
+        "rows_including_header": 16,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "D",
+        "rows_including_header": 16,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_D",
+        "rows_including_header": 16,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "E",
+        "rows_including_header": 8,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_E",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_E_2",
+        "rows_including_header": 7,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "F",
+        "rows_including_header": 9,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_F",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_F_2",
+        "rows_including_header": 7,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "G",
+        "rows_including_header": 12,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_G",
+        "rows_including_header": 12,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "H",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_H",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "I",
+        "rows_including_header": 16,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_I",
+        "rows_including_header": 16,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_I_2",
+        "rows_including_header": 16,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "J",
+        "rows_including_header": 3,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_J",
+        "rows_including_header": 3,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S08.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 26,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 7,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "D",
+        "rows_including_header": 11,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S09.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 12,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 13,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_A",
+        "rows_including_header": 13,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_B",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 2,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_C",
+        "rows_including_header": 2,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "D",
+        "rows_including_header": 4,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_D",
+        "rows_including_header": 4,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "E",
+        "rows_including_header": 37,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_E",
+        "rows_including_header": 37,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "F",
+        "rows_including_header": 19,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_F",
+        "rows_including_header": 19,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "G",
+        "rows_including_header": 13,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_G",
+        "rows_including_header": 13,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "H",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_H",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "I",
+        "rows_including_header": 34,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_I",
+        "rows_including_header": 34,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "J",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_J",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "K",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_K",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S10.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 6,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_A",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_B",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 61,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_C",
+        "rows_including_header": 61,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "D",
+        "rows_including_header": 13,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_D",
+        "rows_including_header": 13,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "E",
+        "rows_including_header": 21,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_E",
+        "rows_including_header": 21,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S11.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 6,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_A",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_B",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_C",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "D",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_D",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "E",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_E",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S12.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 12,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 6,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 13,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "D",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_D",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S13.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 6,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 13,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_B",
+        "rows_including_header": 73,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 25,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_C",
+        "rows_including_header": 25,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "D",
+        "rows_including_header": 67,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_D",
+        "rows_including_header": 67,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "E",
+        "rows_including_header": 23,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  },
+  {
+    "file": "Supplementary_Data_S14.xlsx",
+    "included_sheets": [
+      {
+        "name": "Guide",
+        "rows_including_header": 5,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "A",
+        "rows_including_header": 8,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "B",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "Raw_B",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "C",
+        "rows_including_header": 10,
+        "raw_source_or_draws": false
+      },
+      {
+        "name": "D",
+        "rows_including_header": 9,
+        "raw_source_or_draws": false
+      }
+    ],
+    "excluded_sheets": []
+  }
+]

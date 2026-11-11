@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "copied_runtime_reference_files": 261,
+  "copied_bytes": 455702106,
+  "copy_sha256_match": true,
+  "location": "Independent temporary directory outside the original project; currently retained",
+  "command": "python scripts/core_experiments/run_core_reproduction.py",
+  "working_directory": "Outside the cloned repository",
+  "external_asset_root_available": false,
+  "original_project_python_opens_denied": true,
+  "scope_note": "Python audit-hook plus physical-copy test; not an OS sandbox guarantee",
+  "runtime_seconds": 15.259,
+  "samples": 256,
+  "stations": 8,
+  "tasks": 15,
+  "models_passed": [
+    {
+      "name": "GRU-D",
+      "shape": [
+        256,
+        15
+      ],
+      "finite": true
+    },
+    {
+      "name": "CIS-GRU-D",
+      "shape": [
+        256,
+        15
+      ],
+      "finite": true
+    },
+    {
+      "name": "PlainLSTM64",
+      "shape": [
+        256,
+        15
+      ],
+      "finite": true
+    },
+    {
+      "name": "IS-LSTM",
+      "shape": [
+        256,
+        15
+      ],
+      "finite": true
+    },
+    {
+      "name": "PlainLSTM-H71",
+      "shape": [
+        256,
+        15
+      ],
+      "finite": true
+    },
+    {
+      "name": "PlainTCN64",
+      "shape": [
+        256,
+        15
+      ],
+      "finite": true
+    },
+    {
+      "name": "IS-TCN64",
+      "shape": [
+        256,
+        15
+      ],
+      "finite": true
+    },
+    {
+      "name": "PlainTCN69",
+      "shape": [
+        256,
+        15
+      ],
+      "finite": true
+    },
+    {
+      "name": "Ridge",
+      "shape": [
+        256,
+        15
+      ],
+      "finite": true
+    },
+    {
+      "name": "SeasonalMean",
+      "shape": [
+        256,
+        15
+      ],
+      "finite": true
+    },
+    {
+      "name": "Persistence",
+      "shape": [
+        256,
+        15
+      ],
+      "finite": true
+    }
+  ],
+  "test_2024_evaluated": false,
+  "inference": {
+    "status": "PASS",
+    "stations": 8,
+    "draws": 200,
+    "seed": 2026,
+    "contrasts": 12,
+    "max_t": "PASS",
+    "original_functions": [
+      "build_condition_arrays",
+      "point_and_boot_macro",
+      "contrast_summary",
+      "bh_adjust"
+    ],
+    "max_t_source": "Unmodified W05 assignment ASTs; inputs are compact contrasts, not the frozen official 27."
+  },
+  "comparison_with_original_run": {
+    "model_task_metrics.csv": {
+      "numeric_match": true,
+      "byte_hash_match": true,
+      "rows": 435
+    },
+    "model_comparison.csv": {
+      "numeric_match": true,
+      "byte_hash_match": true,
+      "rows": 29
+    },
+    "compact_station_bootstrap_joint_fdr.csv": {
+      "numeric_match": true,
+      "byte_hash_match": true,
+      "rows": 12
+    }
+  },
+  "temporary_copy_removed": false,
+  "cleanup_status": "Deletion rejected by execution-tool policy: blocked by policy. Generated caches preserved alongside the owned test copy."
+}

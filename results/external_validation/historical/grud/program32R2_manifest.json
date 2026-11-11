@@ -1,0 +1,61 @@
+{
+  "program": "32R2",
+  "scientific_role": "Frozen Program21 GRU-D cross-system external evaluation on repaired USGS adapter under structural feature unavailability.",
+  "evaluation_cohorts": {
+    "absolute_grud_external": {
+      "n": 265304,
+      "definition": "All Program32R1 samples with valid future DO labels."
+    },
+    "strict_grud_vs_persistence_paired": {
+      "n": 265302,
+      "definition": "Subset with finite current_DO at forecast origin. No persistence imputation or fallback."
+    },
+    "persistence_unavailable": {
+      "n": 2
+    }
+  },
+  "training": false,
+  "refit": false,
+  "tuning": false,
+  "station_reselection": false,
+  "sample_reselection": false,
+  "persistence_imputation": false,
+  "R1_manifest": "data/usgs/historical/model_ready/grud/program32R1_tensor_manifest.json",
+  "R1_manifest_sha256": "fb68968a866d43eb6e9e8c8d2018cdee8f3b69387b7c676ac0f68867f92f795b",
+  "label_scaler": "data/schemas/scaler_parameters_v1.json",
+  "label_scaler_sha256": "5ec3503cd0a1f6c2248fceac0097c86003cec03ec4c55ded221acc05cb956166",
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "DO_task_indices": [
+    0,
+    1,
+    2
+  ],
+  "label_mean": [
+    8.849370084023098,
+    8.853294233550937,
+    8.859223112372655
+  ],
+  "label_std": [
+    2.635851707869415,
+    2.6368282511883536,
+    2.638889035285936
+  ],
+  "absolute_samples": 265304,
+  "paired_samples": 265302,
+  "stations": 22,
+  "bootstrap_stations": 22,
+  "structurally_missing_channels": [
+    "permanganate_index",
+    "ammonia_nitrogen",
+    "total_phosphorus",
+    "total_nitrogen"
+  ],
+  "prediction_file": "results/external_validation/historical/grud/program32R2_usgs_grud_predictions.parquet",
+  "metrics_file": "results/external_validation/historical/grud/program32R2_usgs_grud_metrics.xlsx",
+  "hard_validation_pass": true,
+  "interpretation_boundary": "This experiment evaluates transfer of the frozen Chinese-network GRU-D to a USGS monitoring system with five mapped input channels and four structurally unavailable Program21 channels. It is not a like-for-like nine-channel external replication."
+}

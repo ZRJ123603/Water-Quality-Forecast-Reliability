@@ -1,0 +1,6 @@
+variable,usgs_parameter_code
+water_temperature,00010
+specific_conductance,00095
+dissolved_oxygen,00300
+ph,00400
+turbidity,63680

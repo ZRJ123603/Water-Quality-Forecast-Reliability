@@ -1,0 +1,70 @@
+{
+  "program": "32F0_freeze_usgs_common_cis_grud_protocol",
+  "version": "program32F0_v1.0",
+  "created_at": "2026-09-10T22:19:35",
+  "purpose": "Freeze common-feature CIS-GRU-D bridge protocol for USGS independent external validation.",
+  "external_dataset": {
+    "name": "USGS National Water Information System",
+    "role": "one-shot external evaluation",
+    "training_on_external_data": false,
+    "fine_tuning_on_external_data": false,
+    "recalibration_on_external_data": false
+  },
+  "station_protocol": {
+    "selection_status": "frozen",
+    "selected_station_count": 30,
+    "download_successful_station_count": 27,
+    "sequence_generation_source": "usgs_external_sequences.parquet"
+  },
+  "feature_protocol": {
+    "source_protocol": "program20E4_v1.0",
+    "feature_count": 21,
+    "ordered_features": [
+      "water_temperature__model_value_24h",
+      "water_temperature__model_missing_mask_24h",
+      "water_temperature__stale_mask_24h",
+      "water_temperature__time_since_last_valid_hours",
+      "water_temperature__consecutive_missing_steps",
+      "ph__model_value_24h",
+      "ph__model_missing_mask_24h",
+      "ph__stale_mask_24h",
+      "ph__time_since_last_valid_hours",
+      "ph__consecutive_missing_steps",
+      "dissolved_oxygen__model_value_24h",
+      "dissolved_oxygen__model_missing_mask_24h",
+      "dissolved_oxygen__stale_mask_24h",
+      "dissolved_oxygen__time_since_last_valid_hours",
+      "dissolved_oxygen__consecutive_missing_steps",
+      "conductivity__time_since_last_valid_hours",
+      "turbidity__time_since_last_valid_hours",
+      "hour_sin",
+      "hour_cos",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "freeze_rule": "Only A_DIRECT_OBSERVED and B_LEGALLY_DERIVABLE features allowed."
+  },
+  "model_protocol": {
+    "model": "Common-CIS-GRU-D",
+    "architecture": "CIS-GRU-D",
+    "input_space": "21-dimensional common-feature bridge space",
+    "external_model_update": false
+  },
+  "training_protocol": {
+    "training_dataset": "China national surface water dataset",
+    "train_period": "2022",
+    "validation_period": "2023",
+    "external_test": "USGS independent evaluation",
+    "USGS_data_used_for_training": false
+  },
+  "evaluation_protocol": {
+    "mode": "one-shot frozen external evaluation",
+    "metrics": [
+      "NRMSE",
+      "MAE",
+      "RMSE"
+    ],
+    "no_external_adaptation": true
+  },
+  "scientific_status": "PROTOCOL_FROZEN_PENDING_MODEL_TRAINING"
+}

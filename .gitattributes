@@ -1,0 +1,30 @@
+# Keep scientific text byte-stable across Windows and Unix checkouts.
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.sh text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+LICENSE text eol=lf
+
+# Scientific data, checkpoints and documents must remain byte-for-byte intact.
+*.parquet -text
+*.pt -text
+*.joblib -text
+*.xlsx -text
+*.xls -text
+*.pdf -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.npy -text
+*.npz -text
+*.pkl -text
+*.pickle -text
+*.pth -text
+*.ckpt -text
